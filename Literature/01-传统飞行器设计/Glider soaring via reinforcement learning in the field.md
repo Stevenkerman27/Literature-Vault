@@ -9,17 +9,22 @@ authors:
 year: 2018
 venue: "Nature"
 doi: "10.1038/s41586-018-0533-0"
-source: "/mnt/data/Reddy 等 - 2018 - Glider soaring via reinforcement learning in the field.pdf"
+source: "未提供本地 PDF；原文 https://doi.org/10.1038/s41586-018-0533-0"
 tags:
   - reinforcement-learning
   - thermal-soaring
   - autonomous-glider
   - turbulence
   - field-experiment
+status: read
 ---
 
 > [!abstract] 摘要翻译
 > 翱翔鸟类常利用大气中的上升热羽流（thermal plumes / thermals）在觅食或长距离迁徙时获取高度。现实中的对流上升气流空间分布崎岖，并会在数分钟尺度内不断形成、破碎和随风平移，因此鸟类究竟如何在这种复杂环境中发现并保持在热气流中仍不清楚。本文把该问题表述为强化学习（Reinforcement Learning, RL）中的序贯决策：滑翔机依据局部环境线索周期性调整飞行姿态，以最大化长期获得的升力。作者在真实野外环境中训练一架翼展 2 m 的滑翔机，使其自主寻找和利用大气热气流。最终策略完全来自多日飞行经验，并主要依赖两个机载可估计的机械感知量：沿飞行方向的垂直风加速度 $a_z$，以及由机翼两侧垂直风速差所诱发的滚转方向力矩/角速度线索 $\omega$。作者通过真实飞行、数值模拟以及湍流测量噪声估算共同验证该策略，表明 $a_z$ 与 $\omega$ 是热气流翱翔中稳健且有效的局部导航线索，并给出可直接用于自主滑翔飞行器的导航策略。
+
+# 一句话定位
+
+**本文面向真实大气对流中 2 m 翼展自主滑翔机的单热气流爬升控制，先经纵向与滚转经验模型去偏提取纵向垂直风加速度 $a_z$、横向风差滚转残差 $\omega$ 及滚转角 $\mu$（按当日 $\pm0.8\sigma$ 离散为 `45` 个状态），再以短相关加速度奖励 `r_t = a_{z,t+1}` 基于 15 天离线飞行经验执行左右对称化与经验 MDP 价值迭代求解 3 动作滚转策略。** **跨 5 天实飞测试中位爬升率较随机策略提升约 `0.35 m/s`（$P<10^{-4}$）并实现约 `12 min` 自主盘旋，且标度分析揭示横向梯度信噪比仅随翼展按 $l^{1/6}$ 弱增长，但策略局限于单热气流内部反应式滚转控制、未覆盖越野规划或攻角联合优化且不具持续在线自适应能力。**
 
 ## 一句话总结
 
@@ -455,11 +460,11 @@ $$
 ## 14. 关联
 
 - [[Learning to soar in turbulent environments]]：直接前序工作，先在模拟湍流中筛选传感线索和控制规律；本文完成实飞验证。
-- [[Reinforcement Learning]]：本文是小状态、离线、经验模型 + value iteration 的 RL，而非深度 RL。
-- [[Reward Shaping]]：$a_z$ 奖励是实飞数据效率的关键设计。
-- [[Thermal Soaring]]：局部热气流跟踪问题；尚未覆盖跨热气流的越野规划。
-- [[Turbulence]]：湍流既是飞行的“资源”（上升流）也是感知噪声来源，K41 标度直接决定梯度传感 SNR。
-- [[State Estimation]]：物理去偏和状态估计是本文能在真实世界使用 RL 的前提。
+- Reinforcement Learning：本文是小状态、离线、经验模型 + value iteration 的 RL，而非深度 RL。
+- Reward Shaping：$a_z$ 奖励是实飞数据效率的关键设计。
+- Thermal Soaring：局部热气流跟踪问题；尚未覆盖跨热气流的越野规划。
+- Turbulence：湍流既是飞行的“资源”（上升流）也是感知噪声来源，K41 标度直接决定梯度传感 SNR。
+- State Estimation：物理去偏和状态估计是本文能在真实世界使用 RL 的前提。
 
 ## 15. 最值得记住的实现链条
 

@@ -10,7 +10,7 @@ authors:
 year: 2026
 venue: "Journal of Computational Physics"
 doi: "10.1016/j.jcp.2025.114456"
-source: "/mnt/data/SATO.pdf"
+source: "未提供本地 PDF；原文 https://doi.org/10.1016/j.jcp.2025.114456"
 aliases:
   - SATO
 tags:
@@ -19,10 +19,15 @@ tags:
   - point-cloud
   - aerodynamics
   - surrogate-model
+status: read
 ---
 
 > [!abstract] 摘要
 > 汽车工业需要快速评估复杂三维车辆几何的表面压力，但传统 CFD 计算昂贵，而已有数据驱动代理模型往往难以同时建模非结构点云上的全局几何关系与细粒度局部结构。本文提出 **Spatially-Aware Transformer Operator（SATO，空间感知 Transformer 算子）**：一方面用 **physics-attention（物理注意力）** 将大量表面点软聚合为少量具有物理/几何相似性的 slice token，再在 token 间执行注意力以建模全局、大尺度关系；另一方面用 **serialized-attention（序列化注意力）** 通过空间填充曲线把无序三维点云映射为一维序列，在局部 patch 内执行注意力，以捕捉后视镜、门把手、车轮等小尺度结构。两条机制在 SATO layer 中串联并融合，使复杂度对点数近似线性。实验覆盖低保真 ShapeNet Car 与高保真 DrivAerNet：ShapeNet Car 上 SATO 的相对 $L_2$ 误差为 0.0584，相比带隐式迭代的 Transolver 的 0.0672 下降约 13%；DrivAerNet 全分辨率训练时为 0.158，而采用 10% 随机下采样训练、全分辨率推理时进一步降至 0.149，相比 Transolver 的 0.168 下降约 11%。高保真车辆约有 42 万表面点，单车推理仍低于 1 秒。论文的核心结论是：**全局 slice 级物理注意力负责宏观结构，序列化局部注意力负责尖锐/小尺度结构，两者互补；再配合随机下采样与膨胀 patch，可以在显著降低训练资源的同时提升局部预测精度。**
+
+# 一句话定位
+
+**SATO 在单层内串联融合全局可学习 slice 的 Physics-Attention 与四曲线（Z-order/Hilbert 及其 Trans）点云序列化局部 patch 的 Serialized-Attention（并作用于全局残差 $\mathbf{x}_P^{(t)}-\mathbf{x}^{(t-1)}$），复杂度保持近似线性 $O(NN_gC+NMC+M^2C)$，在 ShapeNet Car 将相对 $L_2$ 误差从 0.0672 降至 0.0584（-13.1%），在 42 万点 DrivAerNet 配合 10% 随机下采样训练与 $\gamma=10$ 膨胀 patch 推理降至 0.149（-11.3%，单epoch时间降至 16%，推理 <1 s）。** **硬边界：模型仅在固定自由来流下预测表面压力（无工况输入与三维体场），全集相对 $L_\infty$ 误差仍偏高（下采样会恶化极端点），且缺乏单独剥离两分支的模块消融表与跨工况/分布外泛化验证。**
 
 ## 1. 问题与动机
 

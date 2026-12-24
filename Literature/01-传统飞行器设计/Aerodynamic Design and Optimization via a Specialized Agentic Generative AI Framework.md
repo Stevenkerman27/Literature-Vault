@@ -23,7 +23,7 @@ source: "D:\\3D\\Projects\\Papers\\storage\\34A6W6N6\\Lee 等 - Aerodynamic Desi
 
 ## 问题与动机
 
-动态[[数字孪生]]要求虚拟模型随运行数据或设计需求快速更新，但一次 MDAO 任务通常需要专家依次定义翼面网格、几何参数、设计变量、目标函数、约束和优化器配置，再阅读收敛记录与载荷分布判断结果是否可信。即使底层求解器已成熟，连接这些步骤的工程脚本仍高度依赖人工。
+动态数字孪生要求虚拟模型随运行数据或设计需求快速更新，但一次 MDAO 任务通常需要专家依次定义翼面网格、几何参数、设计变量、目标函数、约束和优化器配置，再阅读收敛记录与载荷分布判断结果是否可信。即使底层求解器已成熟，连接这些步骤的工程脚本仍高度依赖人工。
 
 单次提示大语言模型（Large Language Model, LLM）在此类任务中容易发生两类失效：一是混合 OpenMDAO 与 OpenAeroStruct 的接口语法，生成无法运行的代码；二是即使给出样例，仍会任意改动变量名，破坏组件间的变量连接。直接把完整 OpenAeroStruct 代码库放入上下文也会超过模型的上下文窗口。因此作者将问题定位为“面向特定科学计算工具的过程自动化”，而非通用代码补全。
 
@@ -118,7 +118,7 @@ source: "D:\\3D\\Projects\\Papers\\storage\\34A6W6N6\\Lee 等 - Aerodynamic Desi
 - [[SURROOPT A GENERIC SURROGATE-BASED OPTIMIZATION CODE FOR AERODYNAMIC AND MULTIDISCIPLINARY DESIGN]]：传统 MDAO 流程中的代理模型与优化框架；本文关注其前端的自然语言工作流合成。
 - [[Data-driven surrogate model for aerodynamic design using separable shape tensor method]]：用数据驱动替代模型降低评估成本的路线；本文则用代理编排降低建模与脚本使用门槛，两者可组合。
 - [[DR-RAG Domain-Rule-based Retrieval-Augmented Generation for aviation digital model design]]：同样以 RAG 为航空设计知识提供依据，但该文将其嵌入具体的 OpenAeroStruct 优化和结果诊断闭环。
-- [[数字孪生]]、[[多学科设计分析与优化]]、[[代理式人工智能]]、[[检索增强生成]]。
+- 数字孪生、多学科设计分析与优化、代理式人工智能、检索增强生成。
 
 ## 缩写
 

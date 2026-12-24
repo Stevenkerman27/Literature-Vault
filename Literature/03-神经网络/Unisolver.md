@@ -9,7 +9,7 @@ authors:
 year: 2025
 venue: "Proceedings of the 42nd International Conference on Machine Learning (ICML 2025), PMLR 267"
 doi: null
-source: "/mnt/data/UniSolver.pdf"
+source: "未提供本地 PDF"
 tags:
   - neural-operator
   - PDE
@@ -18,10 +18,15 @@ tags:
   - scientific-machine-learning
 aliases:
   - Unisolver
+status: read
 ---
 
 > [!abstract] 摘要翻译
 > 近年来，深度模型逐渐成为求解偏微分方程（Partial Differential Equations, PDEs）的有前景工具，即神经 PDE 求解器。尽管基于仿真数据训练的神经算子或基于物理约束损失训练的模型能够较好地求解 PDE，但它们通常只适用于少量 PDE 实例，例如某一固定方程及有限范围的系数，因此难以泛化到多样 PDE，也就难以成为传统数值求解器的实用替代模型。本文提出 **Unisolver**：一种在多样 PDE 数据上联合训练、并显式以 PDE 信息为条件的 Transformer，目标是迈向能够覆盖广泛 PDE 的通用神经求解器。作者并非单纯扩大数据和参数规模，而是从 PDE 求解过程的数学结构出发，将决定 PDE 解的完整信息拆分为一组 **complete PDE components（完整 PDE 组件）**，并进一步分为 **domain-wise（全域作用）** 与 **point-wise（逐点作用）** 两类深层条件。Unisolver 将这些条件以解耦方式注入 Transformer 隐空间，在三个大规模 PDE 基准上获得一致的最优结果，并表现出较强的零样本泛化能力与可扩展性。
+
+# 一句话定位
+
+**Unisolver 将控制 PDE 解的六类完整物理组件拆解为 domain-wise（LLaMA-3 编码 LaTeX 符号、数值系数、边界类型）与 point-wise（外力场、几何 mask、边界值）两类条件，沿隐藏通道子空间解耦并通过 `scale–shift–select` 机制逐层注入 Transformer（1D 任务配 PolyINR 解码），解决仅凭初始场隐式猜方程难以跨 PDE 泛化的瓶颈，在 HeterNS（未见外力 zero-shot 相对 $L_2$ 降 66.7%）、3M 1D PDE（zero-shot 均升 27.1%）与 2D mixed（11/12 子集领先 DPOT、均降 17.5%）三大基准上取得最优。** **硬边界：面对全新方程阶数仍主要依赖微调快速适应而非全场景 zero-shot，跨组件联合训练依赖组件存在二值掩码，且实验集中于 1D/2D 规则网格（未验证三维复杂非结构外流几何）。**
 
 # 一句话概括
 

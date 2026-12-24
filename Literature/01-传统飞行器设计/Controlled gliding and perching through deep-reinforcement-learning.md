@@ -7,17 +7,22 @@ authors:
 year: 2019
 venue: "Physical Review Fluids 4(9), 093902"
 doi: "10.1103/PhysRevFluids.4.093902"
-source: "/mnt/data/Novati 等 - 2019 - Controlled gliding and perching through deep-reinforcement-learning.pdf"
+source: "未提供本地 PDF；原文 https://doi.org/10.1103/PhysRevFluids.4.093902"
 tags:
   - reinforcement-learning
   - gliding
   - optimal-control
   - flow-control
   - perching
+status: read
 ---
 
 > [!abstract] 摘要
 > 受控滑翔是自然飞行器和人造飞行器中能量效率最高的运动方式之一。本文证明：即使控制器不知道底层物理方程，也可以通过深度强化学习（Deep Reinforcement Learning, D-RL）学习满足不同最优性指标的滑翔与着陆策略。作者将一个二维受控椭圆刚体的低阶动力学模型与 D-RL 结合，使滑翔体能够以最小控制能量或最短到达时间抵达预定位置并完成指定姿态的栖停（perching）。两类最优轨迹都较平滑，但能量最优策略倾向于较小幅度的控制，而时间最优策略包含更强、更高频的控制。论文进一步研究了椭圆体形状和重量对最优策略的影响，并发现模型自由的强化学习控制比基于模型的最优控制对初始条件和模型参数扰动更鲁棒，仅付出有限的额外计算代价。训练后的策略还能从训练中未见过的起点出发抵达目标，说明该方法有潜力用于在复杂流动环境中工作的自主飞行机器人。
+
+# 一句话定位
+
+**本文面向二维受控下落椭圆刚体的目标点与指定姿态栖停（perching）控制问题，以六维完整状态 $(x,y,\theta,u,v,w)$ 为输入、有界标量控制力矩 $\tau\in[-1,1]$ 为动作，在经验气动力 ODE 环境上使用离策略 Actor-Critic 算法 RACER（二次型 $Q$ 闭式近似 + 重要性采样/Retrace + ReF-ER 回放约束）分别优化时间与 $\tau^2$ 能耗代理目标。** **策略自动涌现出以转动惯量 $I=\rho^*\beta\approx30$ 为界的 bounding 与 tumbling 飞行模式，闭环代价接近 GPOPS 开环最优控制（能量低约 `2%`、时间低约 `4%`）并在 40% 参数扰动与未见起点下保持鲁棒，但受限于二维低阶 ODE（定性对应 $Re\sim O(10^3)$）、单一力矩控制、人工终端 reward shaping 及部分可观测退化。**
 
 ## 一句话概括
 

@@ -8,11 +8,21 @@ authors:
 year: 2025
 venue: "Ocean Engineering"
 doi: "10.1016/j.oceaneng.2025.120937"
-source: "/mnt/data/Zhang 等 - 2025 - Efficient navigation in vortical flows based on reinforcement learning and flow field prediction.pdf"
+source: "未提供本地 PDF；原文 https://doi.org/10.1016/j.oceaneng.2025.120937"
+status: read
+tags:
+  - reinforcement-learning
+  - flow-navigation
+  - vortical-flow
+  - flow-prediction
 ---
 
 > [!abstract] 摘要翻译
 > 本文研究复杂、时变流场中自主智能体的导航问题，并采用深度强化学习（Deep Reinforcement Learning, DRL）中的近端策略优化（Proximal Policy Optimization, PPO）求解点到点导航的 Zermelo 问题。困难在于智能体自身游动速度低于周围流速，因此不能简单地逆流抵抗，而必须主动适应并利用流场动力学。作者提出 **Look-Ahead State-Space（LASS，前视状态空间）**，通过让智能体预估若采取若干候选航向后未来可能到达的状态，将未来信息显式加入强化学习状态。前视所需的未来流场既可以使用真实流场，也可以由一个 **长短期记忆网络（Long Short-Term Memory, LSTM）+ 转置卷积网络（Transposed Convolutional Network, TransCNN）** 根据智能体自身历史传感数据预测得到。实验表明，LASS 显著提升了动态流场中的导航成功率和适应性；使用预测流场构造的 PredLASS 与使用真实未来流场的 TrueLASS 性能接近。与基于完整全局流场的最优控制（Optimal Control, OC）相比，OC 的航行时间略短，但规划计算开销大几个数量级，因此 PPO/LASS 更适合在线实时导航。
+
+# 一句话定位
+
+**本文面向二维时变涡流场中低自航速质点（$U_{\mathrm{swim}}<U_{\mathrm{flow}}$）的双向点到点 Zermelo 在线导航，以最近 10 步局部位置与流速历史 $[x,y,u,v]$ 为输入，经 LSTM+TransCNN 预测未来 10 步局部速度场并对 8 个候选航向前视积分构建 36 维 LASS 状态，交由 PPO 输出连续航向角。** **在 Double-Gyre 与圆柱尾迹（$Re=400$）随机双向测试中，PredLASS 将成功率从 BaseSS 的 `69.23%`/`64.75%` 提升至 `94.90%`/`98.29%`（逼近 TrueLASS 的 `95.45%`/`98.91%`）且单次决策仅约 `0.79`–`0.86 s`（离线 OC 达 `84 s`），但智能体仍为无惯性二维质点、PPO 训练依赖真实未来流场、每个新流场需重新训练且对预测流场系统偏置敏感。**
 
 # 问题与动机
 

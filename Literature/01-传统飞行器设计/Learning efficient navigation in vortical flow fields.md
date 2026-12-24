@@ -9,17 +9,22 @@ authors:
 year: 2021
 venue: "Nature Communications"
 doi: "10.1038/s41467-021-27015-y"
-source: "/mnt/data/Gunnarson 等 - 2021 - Learning efficient navigation in vortical flow fields.pdf"
+source: "未提供本地 PDF；原文 https://doi.org/10.1038/s41467-021-27015-y"
 tags:
   - reinforcement-learning
   - flow-navigation
   - vortical-flow
   - V-RACER
   - robotics
+status: read
 ---
 
 > [!abstract] 摘要
 > 在存在非定常背景流的环境中，实现高效的点到点导航对于海洋测绘等机器人任务非常重要。实际机器人往往只能感知局部环境，而且流场会随时间变化，因此依赖完整全局流场的最优控制方法并不总是可用。本文使用深度强化学习（Deep Reinforcement Learning, Deep RL）学习固定自航速度游动体在二维非定常流场中的时间高效导航策略：局部环境信息和目标相对位置输入深度神经网络，由网络输出连续游动方向，并使用 V-RACER 与 Remember and Forget Experience Replay（ReF-ER，记忆-遗忘经验回放）训练。结果表明，智能体能够主动利用背景流到达目标，但性能强烈依赖状态中提供的流动信息。与仿生的局部涡量感知相比，局部速度感知表现显著更好，在圆柱尾迹任务中达到接近 100% 的成功率，同时其航行时间接近具有完整全局流场信息的时间最优轨迹。
+
+# 一句话定位
+
+**本文面向二维非定常圆柱尾迹（$Re=400$）中低自航速质点（$U_{\mathrm{swim}}=0.8U_\infty$）的局部观测点到点导航，对比输入目标相对位移 $(\Delta x,\Delta y)$ 与局部涡量 $\omega$ 或局部背景流速 $(u,v)$，利用离策略 V-RACER（128×128 网络）与 ReF-ER 回放约束输出连续游动角 $\theta$ 以最小化到达时间。** **局部速度感知将测试成功率推至 `99.9%±0.1%`（远超涡量 `47.2%±8.7%`、盲流 `39.4%±5.8%` 与直冲 `1.3%±0.4%`）并接近全局开环最优路径（时间差约 `16%`–`39%`），但仍为无质量二维质点理想感知，且跨流场拓扑零样本迁移严重失效（迁至 double gyre 成功率仅 `4.1%±2.0%`）。**
 
 # 一句话总结
 
@@ -372,9 +377,9 @@ RL 轨迹总体形态与时间最优路径相近，说明策略网络从大量�
 
 # 关联
 
-- [[Reddy 等 - 2016 - Learning to soar in turbulent environments]]：同样关注利用环境流动而非单纯抵抗流动，强调局部环境信息与策略学习。
-- [[Reddy 等 - 2018 - Glider soaring via reinforcement learning in the field]]：真实场景中的局部风场估计 + RL，与本文“局部速度感知优于全局先验依赖”的思路直接相关。
-- [[Novati 等 - 2019 - Controlled gliding and perching through deep-reinforcement-learning]]：同样采用深度强化学习解决连续流体/飞行动力学控制，可对比状态、动作和奖励设计。
+- [[Learning to soar in turbulent environments|Reddy 等 (2016) Learning to soar in turbulent environments]]：同样关注利用环境流动而非单纯抵抗流动，强调局部环境信息与策略学习。
+- [[Glider soaring via reinforcement learning in the field|Reddy 等 (2018) Glider soaring via reinforcement learning in the field]]：真实场景中的局部风场估计 + RL，与本文“局部速度感知优于全局先验依赖”的思路直接相关。
+- [[Controlled gliding and perching through deep-reinforcement-learning|Novati 等 (2019) Controlled gliding and perching through deep-reinforcement-learning]]：同样采用深度强化学习解决连续流体/飞行动力学控制，可对比状态、动作和奖励设计。
 
 # 外部概念补充来源
 

@@ -14,6 +14,10 @@ source: "D:\\3D\\Projects\\Papers\\storage\\Q9RVWCTY\\Biswas 等 - 2024 - Toward
 > [!abstract] 摘要直译
 > 计算和实验材料发现都需要探索多维且常常不可微的参数空间，例如具有多重相互作用的哈密顿量相图、组合材料库的成分空间、工艺空间和分子嵌入空间。单次评估往往昂贵或耗时，因此穷举网格搜索或随机搜索的数据需求过高。由此，贝叶斯优化（Bayesian Optimization，BO）等主动学习方法受到广泛关注：它围绕人类的学习（发现）目标进行自适应探索。然而，经典 BO 依赖预先定义的优化目标，且平衡探索与利用的策略完全由数据驱动。实际问题中，领域专家能够以部分已知物理规律的形式给出系统先验，而实验过程中的探索策略也常会变化。本文提出一个建立在多保真贝叶斯优化（Multifidelity Bayesian Optimization，MFBO）之上的交互式工作流：先使用经典的数据驱动 MFBO，再扩展到所提出的、物理驱动的结构化 MFBO（structured MFBO，sMFBO），最后扩展为允许人参与的交互式 MFBO（interactive MFBO，iMFBO），以实现自适应且与领域专家目标一致的探索。作者用 Ising 模型生成的高度非光滑多保真模拟数据演示这些方法：自旋-自旋相互作用为参数空间，晶格尺寸为保真度空间，目标为最大化热容。详尽比较显示，物理知识注入和实时人工决策能够改善探索并提高其与真实规律的一致性。配套笔记本可复现实验并应用于其他系统。
 
+# 一句话定位
+
+**本文面向昂贵、非光滑甚至不可微参数空间的科学探索与优化（如含断点合成函数与二维方格 Ising 相变热容搜索），以设计参数、保真度指示量及领域先验为输入，在多保真高斯过程（MFGP，空间核×保真度核、MCMC 推断）与成本比加权 EI 采集上依次引入可后验更新的物理均值函数（sMFBO）与停滞触发的策略级专家交互闭环（iMFBO）。** **在等成本 Ising 基准上，sMFBO/iMFBO 将正确低保真下的 MSE 相对单保真 BO（`1.6×10^-3`）分别降低 `56%` 和 `81%`，并在低保真误设为三角晶格导致纯 MFBO 恶化 `-150%` 时仍逆转为 `68%` 改进，但物理先验需专家构造、对称保真度核在跃迁区易失配，且人工策略切换未量化一致性与可审计性。**
+
 ## 问题与动机
 
 在材料发现、相图计算或自动化实验中，高保真评价通常很慢，直接进行网格搜索会把预算耗在明显不重要的区域。BO 以高斯过程（Gaussian Process，GP）拟合未知黑箱响应，并以采集函数选择下一次实验，从而在预测均值较高的区域利用、在不确定性大的区域探索。
@@ -107,7 +111,7 @@ iMFBO 在每轮更新后监视当前最优值。若连续若干步没有改进�
 
 ## 关联
 
-- 主题：[[Bayesian optimization]]、[[Multi-fidelity modeling]]、[[Physics-informed machine learning]]、[[Human-in-the-loop optimization]]、[[Autonomous experimentation]]
+- 主题：Bayesian optimization、Multi-fidelity modeling、Physics-informed machine learning、Human-in-the-loop optimization、Autonomous experimentation
 - 气动优化实现：[[SURROOPT A GENERIC SURROGATE-BASED OPTIMIZATION CODE FOR AERODYNAMIC AND MULTIDISCIPLINARY DESIGN]]、[[Data-driven surrogate model for aerodynamic design using separable shape tensor method]]
 - 生成式设计与代理模型：[[DiffAirfoil An Efficient Novel Airfoil Sampler Based on Latent Space Diffusion Model for Aerodynamic Shape Optimization]]
 

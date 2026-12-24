@@ -6,13 +6,14 @@ authors:
 year: 2020
 venue: "IDETC/CIE 2020; journal version in Journal of Mechanical Design 143(3), 031703"
 doi: "10.1115/1.4048626"
-source: "/mnt/data/2002.11304v5.pdf"
+source: "未提供本地 PDF；原文 https://doi.org/10.1115/1.4048626"
 tags:
   - generative-design
   - GAN
   - DPP
   - airfoil
   - design-space-exploration
+status: read
 ---
 
 > [!abstract] 摘要（原文翻译）

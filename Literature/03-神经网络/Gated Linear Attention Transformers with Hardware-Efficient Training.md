@@ -15,6 +15,10 @@ updated: 2026-10-25
 > [!abstract] 摘要译述
 > 线性注意力可以在训练时利用矩阵计算，在推理时以矩阵值隐藏状态递归执行，但传统实现可能比高度优化的 Softmax Attention 更慢，且表达能力有限。本文先给出 FlashLinearAttention 的 GPU 数据移动优化算法，再设计 Gated Linear Attention（GLA），通过随输入改变的门控使记忆状态能够选择性遗忘，并提出分块并行训练方法。在中等规模语言模型中，GLA 取得与 LLaMA 风格 Transformer、RetNet、Mamba 等竞争性表现及较好的长度泛化。
 
+# 一句话定位
+
+**GLA 通过逐通道数据依赖门控 $S_t=G_t\odot S_{t-1}+k_t v_t^\top$ 赋予线性注意力矩阵记忆选择性遗忘能力，并依托 FlashLinearAttention/Triton 分块并行（chunkwise）内核解决 GPU 显存搬运瓶颈，在 340M（15B tokens）/1.3B（100B tokens）语言模型对照中达到与 Transformer/RetNet/Mamba 相当的性能并可从 2K 训练稳定外推至超 20K 序列。** **硬边界：GLA 并非 Softmax 注意力的精确等价物，固定维状态难以像完整 KV 列表那样任意精确检索历史细节，且证据限于语言序列基准，不包含无序三维空间网格或气动物理场验证。**
+
 # 核心思想
 
 **GLA 是“线性 Attention + 输入依赖遗忘矩阵”，而不是标准 Softmax Attention 的精确数学等价实现。** 它通过矩阵状态承担快速权重（fast weights）的角色，又针对硬件瓶颈专门设计 chunkwise kernel。

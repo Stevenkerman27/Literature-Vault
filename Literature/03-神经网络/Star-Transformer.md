@@ -10,17 +10,22 @@ authors:
 year: 2019
 venue: "NAACL-HLT 2019, Volume 1 (Long and Short Papers)"
 doi: "10.18653/v1/N19-1133"
-source: "/mnt/data/starTF.pdf"
+source: "未提供本地 PDF；原文 https://doi.org/10.18653/v1/N19-1133"
 tags:
   - transformer
   - sparse-attention
   - sequence-modeling
   - graph-neural-network
   - efficient-transformer
+status: read
 ---
 
 > [!abstract] 摘要译文
 > 尽管 Transformer 在许多自然语言处理任务上取得了巨大成功，但其基于全连接注意力的重型结构往往依赖大量训练数据。本文提出 **Star-Transformer**，通过谨慎地稀疏化注意力连接，构造一种轻量级替代方案。模型将原本全连接的拓扑替换为星形拓扑：任意两个不相邻的节点都可以通过一个共享的中继节点（relay node）发生信息交换。这样，模型将随序列长度增长的计算复杂度从二次降为线性，同时保留对局部组合关系和长程依赖的建模能力。在 4 类任务、共 22 个数据集上的实验表明，在中小规模数据集上，Star-Transformer 相比标准 Transformer 获得了显著改进。
+
+# 一句话定位
+
+**Star-Transformer 用“局部环形连接（ring，卫星节点仅注意前后邻接、自身初值与中继）+ 全局共享中继节点（relay，两跳全局通信）”替代全连接自注意力，在保持 $O(1)$ 最大依赖路径长度的同时将注意力混合复杂度从 $O(n^2d)$ 降至 $O(nd)$，在 4 类任务 22 个中小规模 NLP 数据集上全面超越标准 Transformer（MTL-16 均值 +4.2 pp 且提速 4.5×，Masked Summation 最多加速 10×）。** **硬边界：单一 $d$ 维 relay 节点可能成为长序列多关系聚合瓶颈，环连接强行相邻首尾节点，且实验限于判别式中小规模 NLP（排除大规模预训练与自回归生成），原文 PDF 亦缺失部分复现超参附录。**
 
 # 一句话总结
 

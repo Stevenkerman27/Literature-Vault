@@ -16,6 +16,10 @@ updated: 2026-10-25
 > [!abstract] 摘要译述
 > 本文证明多类结构化状态空间模型（Structured State Space Model，SSM）与一类结构化 Masked Attention 可通过半可分矩阵（Semiseparable Matrix）统一理解，称为 State Space Duality（SSD，状态空间对偶）。该对偶不仅是理论重写，还给出面向 GPU 矩阵乘法单元的高效分块算法。以此为基础提出 Mamba-2，论文报告其核心 SSD 层比 Mamba-1 的优化扫描快 2–8 倍，并保持具有竞争力的语言建模性能。
 
+# 一句话定位
+
+**Mamba-2 通过 State Space Duality（SSD）证明当每头状态转移受限于标量单位阵 $A_t=a_tI$ 时，选择性 SSM 与带 1-半可分衰减掩码的线性核注意力 $Y=(L\odot CB^\top)X$ 严格等价，据此以分块 GEMM 充分压榨 GPU Tensor Core，在更大状态维度下令 SSD 层较 Mamba-1 融合扫描提速 2–8×（16K 序列约 6× FlashAttention-2 层级速度）并保持竞争力语言建模精度。** **硬边界：SSD 不等价于任意 Softmax 注意力（仅限标量转移的受限掩码核注意力），仍受固定维状态容量与 1D 因果序列排列约束，不能直接等同于无序三维网格算子。**
+
 # 一句话解释
 
 **Mamba-2 建立了“某些线性注意力 = 某些结构化 SSM”的严格数学桥梁，而非证明全部 Softmax Transformer 都等价于 Mamba。** 它用略受约束的状态转移结构换取 GPU 张量核心（Tensor Core）友好的批量矩阵乘法。

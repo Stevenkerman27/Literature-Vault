@@ -14,6 +14,10 @@ source: "D:\\3D\\Projects\\Papers\\storage\\K8A9PBKH\\Han - SURROOPT A GENERIC S
 > [!abstract] 摘要直译
 > 代理模型优化（SBO）是一类利用代理模型近似昂贵目标函数和约束函数的优化算法，并由此引导新样本点向最优解附近添加和评估。SBO 已被证明对常采用计算流体力学（CFD）等昂贵数值分析的工程设计问题非常有效。尽管 SBO 日益流行，但由于收敛性质仍不充分、所谓“维数灾难”带来的困难，以及作为通用优化算法时功能尚不完整，它很少被当作通用优化算法使用。在过去十年中，研究者持续推进 SBO 的发展，目标是构建能够求解具有平滑、连续设计空间的任意优化问题的高效全局优化算法。本文回顾了作者团队近期在 SBO 开发方面的进展，重点介绍通用优化代码 SurroOpt 的发展，以及其在气动和多学科设计优化中的最新应用。
 
+# 一句话定位
+
+**本文面向光滑连续设计空间上的昂贵黑箱气动与多学科设计优化（MDO，实证覆盖 2–52 维），通过求解器解耦接口把 DoE（LHS/UD/MCD）、可插拔代理（Kriging/GEK/HK/Co-Kriging/PCE 等）、六类及组合加点准则（如约束可行概率加权的 MSP+EI/LCB）、廉价子优化与 MPI 批量并行整合为可重启的通用 SurroOpt 软件闭环。** **G9 强约束基准约 `1,009` 次评估逼近最优（直接 GA 约 `21,000` 次），ONERA M6 在约 `200` 次 RANS 内降阻 `27.07%`，23 维气动-结构耦合优化约 `300` 次 MDA 使单翼减重至 `1311.1 kg`，但维数灾难仍显著（23 维需 `200` 初始样本）、未覆盖离散拓扑或高失败率仿真，且基准对比预算不完全统一。**
+
 ## 问题与动机
 
 飞行器外形和气动-结构联合设计通常将一次 CFD 或多学科分析（MDA）作为黑箱函数评估。直接使用遗传算法需要成千上万次昂贵计算；而局部梯度法容易受局部最优、噪声或非光滑约束限制。SBO 的基本思路是以少量真实分析样本训练廉价近似模型，在近似模型上反复做子优化，只把最有价值的新点交回高保真求解器。
@@ -131,7 +135,7 @@ RAE 2822 的优化目标为最小阻力，约束为 $C_l\ge0.824$、$C_m\ge-0.09
 
 ## 关联
 
-- 主题：[[Surrogate-based optimization]]、[[Aerodynamic shape optimization]]、[[Multidisciplinary design optimization]]、[[Kriging]]、[[Expected improvement]]
+- 主题：Surrogate-based optimization、Aerodynamic shape optimization、Multidisciplinary design optimization、Kriging、Expected improvement
 - 后续的几何表示与 SBO 结合：[[Data-driven surrogate model for aerodynamic design using separable shape tensor method]]
 - 核心前作脉络：[[Efficient Global Optimization of Expensive Black-Box Functions]]、[[Recent Advances in Surrogate-Based Optimization]]、[[Metamodeling in Multidisciplinary Design Optimization How Far Have We Really Come]]
 

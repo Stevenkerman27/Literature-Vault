@@ -5,6 +5,7 @@ status: abstract-reviewed
 created: 2026-11-11
 updated: 2026-11-11
 tags: [graph-neural-network, permutation-equivariance, universal-approximation, variable-size-graphs]
+source: "未提供本地 PDF"
 ---
 
 # Universal Invariant and Equivariant Graph Neural Networks
@@ -14,6 +15,10 @@ tags: [graph-neural-network, permutation-equivariance, universal-approximation, 
 - **Source:** https://proceedings.neurips.cc/paper/2019/hash/ea9268cb43f55d1d12380fb6ea5bf572-Abstract.html
 - **arXiv:** https://arxiv.org/abs/1905.04943
 - **Evidence:** abstract and publisher summary checked; theorem hypotheses and proof not yet independently audited.
+
+# 一句话定位
+
+**[摘要级核查] 本文研究图神经网络在节点重标号对称下的置换不变（图级）与置换等变（节点级）通用逼近理论，通过等变线性算子、逐点非线性与高阶张量化构造出可跨变规模图共享参数的通用逼近网络族。** **边界前提：全文定理的图类别、连续性、紧集、张量阶数及宽度条件尚未独立审计；高阶张量表示复杂度随阶数剧增，且通用函数逼近不自动保证有限样本泛化、图拓扑分布生成质量或工程约束可行性。**
 
 ## 中文摘要
 

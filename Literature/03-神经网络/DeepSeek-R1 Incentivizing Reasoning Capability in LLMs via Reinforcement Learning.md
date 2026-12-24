@@ -16,9 +16,9 @@ updated: 2026-11-11
 > [!abstract] 摘要译述
 > 本文研究如何通过强化学习激励大语言模型的推理能力。DeepSeek-R1-Zero 直接从 DeepSeek-V3-Base 出发进行大规模强化学习，不以人工标注的推理轨迹进行监督微调作为前置步骤。训练中逐渐出现自我反思、验证和动态策略调整等推理行为。为改善可读性、语言一致性和整体可用性，DeepSeek-R1 在冷启动长链思维数据基础上采用多阶段训练。论文的核心贡献属于后训练与强化学习范式，而不是提出新的 Transformer 主干架构。
 
-# 核心定位
+# 一句话定位
 
-**DeepSeek-R1 的研究价值在于展示：对可验证推理任务，奖励驱动的强化学习可以诱导模型发展更长、更有结构的推理过程。它不是一种新的 Attention、FFN 或 MoE 架构。**
+**面向数学、代码等可验证推理任务，DeepSeek-R1 以 DeepSeek-V3-Base 为起点通过无独立 Value Model 的 Group Relative Policy Optimization（GRPO）与冷启动多阶段训练激励长链推理，使 R1-Zero 在 AIME 2024 上的 pass@1 从 15.6% 提升至 77.9%（Self-Consistency 86.7%），但该方法属于后训练范式而非主干架构创新，且强依赖奖励可验证性。**
 
 ## 1. 问题与动机
 
@@ -40,12 +40,14 @@ R1-Zero 以 DeepSeek-V3-Base 为基础，不先使用人工标注的推理轨迹
 
 ### 2.2 Group Relative Policy Optimization（GRPO）
 
-GRPO 是本文使用的核心策略优化算法。对同一个问题 q，从旧策略采样一组 G 个回答，得到对应奖励 r_i。组内优势估计为：
+GRPO 是本文使用的核心策略优化算法。对同一个问题 $q$，从旧策略采样一组 $G$ 个回答，得到对应奖励 $r_i$。组内优势估计为：
 
-\[
+$$
 A_i=\frac{r_i-\operatorname{mean}(r_1,\ldots,r_G)}
 {\operatorname{std}(r_1,\ldots,r_G)}.
-\]
+$$
+
+**通俗解释：** $r_i$ 是同一道题第 $i$ 个候选回答的得分，$G$ 是组内采样回答数，$A_i$ 是该回答相对组内平均水平的标准化优势。该式用组内相对排名替代额外的 Critic / Value Model 估计基线，仅需在同一问题上采样多条回答即可稳定驱动策略更新；其适用边界是奖励信号必须可自动评估且组内得分不能长期完全相同（否则标准差退化）。
 
 再使用类似 PPO 的裁剪策略目标和 KL 约束更新策略。与 PPO 的典型实现不同，GRPO 不额外训练一个 Critic / Value Model，而是用同一问题下多个回答的组内奖励估计优势。
 

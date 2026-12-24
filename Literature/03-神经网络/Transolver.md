@@ -9,7 +9,7 @@ authors:
 year: 2024
 venue: "Proceedings of the 41st International Conference on Machine Learning (ICML), PMLR 235"
 doi: null
-source: "/mnt/data/Transolver.pdf"
+source: "未提供本地 PDF；原文 https://arxiv.org/abs/2402.02366"
 arxiv: "2402.02366"
 updated: "2026-09-06"
 successor:
@@ -26,6 +26,7 @@ tags:
   - unstructured-mesh
   - physics-attention
   - aerodynamic-surrogate
+status: read
 ---
 
 > [!abstract] 摘要翻译

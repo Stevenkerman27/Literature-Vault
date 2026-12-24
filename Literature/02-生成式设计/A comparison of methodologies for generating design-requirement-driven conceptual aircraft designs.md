@@ -7,7 +7,7 @@ authors:
 year: 2026
 venue: "AIAA SciTech 2026 Forum"
 doi: "10.2514/6.2026-2652"
-source: "/mnt/data/ghiglino-et-al-2026-a-comparison-of-methodologies-for-generating-design-requirement-driven-conceptual-aircraft-designs.pdf"
+source: "未提供本地 PDF；原文 https://doi.org/10.2514/6.2026-2652"
 tags:
   - aircraft-conceptual-design
   - generative-design
@@ -15,10 +15,15 @@ tags:
   - normalizing-flow
   - diffusion-model
   - physics-informed-machine-learning
+status: read
 ---
 
 > [!abstract] 摘要翻译
 > 采用高保真分析的传统飞机设计方法，往往因设计空间探索成本过高而受到限制。因此，在大规模设计空间和非常规飞机构型的背景下，使用机器学习提出合适设计，是概念设计阶段探索的一种有吸引力的方案，这一过程称为生成式设计。本文构建了一个大型窄体商用客机配置数据集，并比较多种生成式机器学习方法，包括变分自编码器（Variational Autoencoder, VAE）、归一化流（Normalizing Flow）和扩散模型（Diffusion Model），评估它们能否以远低于完整概念设计流程的时间成本，生成多样、可行且逼真的飞机概念设计。初步结果表明，归一化流和扩散模型生成的设计比 VAE 更具代表性和多样性。研究展示了机器学习支持飞机概念设计的潜力，并指出其对非常规构型和可持续航空的意义。
+
+# 一句话定位
+
+**本文针对 10,000 架 SUAVE 仿真的六座并排常规窄体客机固定维表格数据（50 个设计输入与 32 个性能输出，剔除多段机翼局部参数），在统一约 100k 参数量与贝叶斯调参下横向对比混合潜空间 $\beta$-VAE、NICE 加性耦合归一化流（加离散分类头）及共享 MLP 的连续 DDPM+离散 D3PM 扩散模型。归一化流最擅长拟合连续联合分布、扩散模型在离散变量与真实飞机覆盖上最稳健，但三者重算性能字段中位误差均约 10%（平均 15%–20%），且主体实验为无条件生成，尚未实现需求硬条件满足、跨构型拓扑变化或物理自洽保证。**
 
 ## 一句话结论
 
@@ -376,16 +381,16 @@ VAE 的离散潜空间近似、归一化流的后置分类器和扩散模型的�
 
 ## 关联
 
-- [[Generative Design]]
-- [[Aircraft Conceptual Design]]
-- [[SUAVE]]
-- [[Variational Autoencoder]]
-- [[Normalizing Flow]]
-- [[Diffusion Model]]
-- [[Discrete Diffusion]]
-- [[Physics-Informed Machine Learning]]
-- [[Conditional Generation]]
-- [[Uncertainty Quantification]]
+- Generative Design
+- Aircraft Conceptual Design
+- SUAVE
+- Variational Autoencoder
+- Normalizing Flow
+- Diffusion Model
+- Discrete Diffusion
+- Physics-Informed Machine Learning
+- Conditional Generation
+- Uncertainty Quantification
 
 ## 外部概念资料
 

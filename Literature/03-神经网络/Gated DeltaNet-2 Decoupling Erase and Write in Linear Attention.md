@@ -18,9 +18,9 @@ updated: 2026-11-11
 > [!abstract] 摘要译述
 > 线性注意力用固定大小的递归状态替代随上下文增长的 KV Cache，将序列混合复杂度降为线性时间、解码内存降为常数级。但固定状态需要承载越来越多的 Key–Value 关联，容易发生记忆干扰。既有 Delta Rule 模型在写入新 Value 前先读取并修正旧记忆；Gated DeltaNet 和 Kimi Delta Attention（KDA）进一步引入遗忘机制，但仍用同一个标量门控同时控制 Key 侧擦除和 Value 侧写入。本文提出 Gated DeltaNet-2，将两者拆成独立的通道级 Erase Gate 与 Write Gate，并给出可高效并行训练的 chunkwise WY 算法和 gate-aware backward。作者在 1.3B / 100B Token 实验及 31.6B 混合 latent-MoE 实验中报告语言建模、常识推理和检索方面的改进。
 
-# 核心定位
+# 一句话定位
 
-**Gated DeltaNet-2 进一步细化了递归记忆的编辑机制：不是只决定“忘多少”，而是分别决定旧 Key 关联中哪些方向需要擦除，以及新 Value 中哪些方向值得写入。**
+**面向线性注意力固定大小递归状态容易发生关联覆盖与记忆干扰的问题，Gated DeltaNet-2 将 Delta Rule 的单一标量门控解耦为独立的 Key 侧通道级 Erase Gate（$b_t$）与 Value 侧通道级 Write Gate（$w_t$），并给出可并行训练的 chunkwise WY 算法与 gate-aware backward，在 31.6B Hybrid Latent-MoE 实验（300B Token）中相对 KDA 与 Mamba-2 分别提升总平均分 1.42 与 2.53 分，但仍受固定状态容量限制且推理引入额外门控延迟。**
 
 ## 1. 问题与动机
 
@@ -42,23 +42,25 @@ Gated DeltaNet-2 观察到，擦除和写入发生在状态矩阵的不同轴上
 
 本文采用的状态方向为：
 
-\[
+$$
 S_t\in\mathbb R^{d_k\times d_v},\qquad
 o_t=S_t^\top q_t.
-\]
+$$
 
 普通线性注意力按外积累加：
 
-\[
+$$
 S_t=S_{t-1}+k_tv_t^\top.
-\]
+$$
 
 Delta Rule 则先计算旧状态对当前 Key 的预测，再只写入误差：
 
-\[
+$$
 S_t=(I-\beta_t k_tk_t^\top)S_{t-1}
 +\beta_t k_tv_t^\top.
-\]
+$$
+
+**通俗解释：** 上述三式构成基线演进链：$S_t$ 是维度为 $d_k\times d_v$ 的固定大小递归关联矩阵，用 Query $q_t$ 读取输出 $o_t$。普通线性注意力只是无差别累加外积 $k_tv_t^\top$，旧记忆难以删除；Delta Rule 引入标量更新率 $\beta_t$，先用 $(I-\beta_t k_tk_t^\top)$ 按预测误差擦除当前 Key 对应的旧关联，再写入新 Value $v_t$，从而减少记忆覆盖干扰，但擦除与写入仍绑定于同一个标量 $\beta_t$。
 
 当 Key 归一化时，Delta Rule 可以对当前 Key 对应的关联进行定向覆盖，而不必把整个状态一起清空。
 
@@ -66,52 +68,54 @@ S_t=(I-\beta_t k_tk_t^\top)S_{t-1}
 
 Gated DeltaNet-2 分别预测：
 
-\[
+$$
 b_t\in[0,1]^{d_k},\qquad
 w_t\in[0,1]^{d_v}.
-\]
+$$
 
-其中 b_t 是 Key 侧的通道级擦除门控，w_t 是 Value 侧的通道级写入门控。定义：
+其中 $b_t$ 是 Key 侧的通道级擦除门控，$w_t$ 是 Value 侧的通道级写入门控。定义：
 
-\[
+$$
 e_t=b_t\odot k_t,\qquad
 z_t=w_t\odot v_t,\qquad
 D_t=\operatorname{Diag}(\alpha_t).
-\]
+$$
 
 先对旧状态进行通道级衰减，再通过擦除方向读取旧内容，最后写入修正：
 
-\[
+$$
 \bar S_t=D_tS_{t-1},\qquad
 r_t=\bar S_t^\top e_t,
-\]
+$$
 
-\[
+$$
 \boxed{
 S_t=\bar S_t+k_t(z_t-r_t)^\top
 }
-\]
+$$
 
 等价形式为：
 
-\[
+$$
 S_t=
 \left(I-k_t(b_t\odot k_t)^\top\right)
 D_tS_{t-1}
 +k_t(w_t\odot v_t)^\top.
-\]
+$$
+
+**通俗解释：** $\alpha_t$ 控制对旧状态 $S_{t-1}$ 的 Key 通道级衰减（形成 $\bar S_t=D_tS_{t-1}$），$b_t$ 对 Key 逐通道加权得到擦除读向量 $e_t$ 以读出待替换的旧内容 $r_t$，$w_t$ 对新 Value 逐通道加权得到目标写入向量 $z_t$，最终以预测残差 $z_t-r_t$ 沿着 $k_t$ 方向更新状态。展开后的等价式直观表明：擦除算子作用于左侧 Key 轴，写入门控作用于右侧 Value 轴，二者完全解耦；当 $b_t, w_t$ 退化为统一标量 $\beta_t$ 时恢复 KDA，衰减也退化为标量 $\alpha_t$ 时恢复 Gated DeltaNet，适用于需要高精度联想检索的序列建模。
 
 三个机制承担不同职责：
 
 - Channel-wise Decay：对 Key 维度的旧记忆进行不同速率的衰减。
-- Erase Gate b_t：选择当前读取旧记忆时需要擦除的 Key 通道。
-- Write Gate w_t：选择新 Value 中需要写入状态的通道。
+- Erase Gate $b_t$：选择当前读取旧记忆时需要擦除的 Key 通道。
+- Write Gate $w_t$：选择新 Value 中需要写入状态的通道。
 
-当 b_t 和 w_t 都退化为同一个标量 β_t 时，模型恢复 KDA；如果衰减也退化为标量 α_t，则恢复 Gated DeltaNet。因此它把已有方法作为受限特例包含在更一般的参数化中。
+当 $b_t$ 和 $w_t$ 都退化为同一个标量 $\beta_t$ 时，模型恢复 KDA；如果衰减也退化为标量 $\alpha_t$，则恢复 Gated DeltaNet。因此它把已有方法作为受限特例包含在更一般的参数化中。
 
 ### 2.3 Fast-Weight 视角
 
-状态 S_t 可视为快速变化的联想记忆。每个 Token 到来时：
+状态 $S_t$ 可视为快速变化的联想记忆。每个 Token 到来时：
 
 1. 衰减旧记忆；
 2. 用经过 Erase Gate 过滤的 Key 方向读取旧内容；

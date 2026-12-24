@@ -5,13 +5,19 @@ authors:
 year: 2026
 venue: "Obsidian synthesis note"
 doi: "N/A"
-source: "/mnt/data/2002.11304v5.pdf; /mnt/data/PcDGAN_A_continuous_conditional_diverse_GAN_for_Inverse_Desisgn(1).pdf"
+source: "专题综合笔记（关联原文见文中各节）"
 tags:
   - generative-design
   - comparison
   - PaDGAN
   - PcDGAN
+status: curated
 ---
+
+# 一句话定位
+
+**本文对比梳理工程外形生成参数（典型基准为 UIUC/BézierGAN 二维翼型及升阻比 $C_L/C_D$）上的两代 DPP 增强生成框架：PaDGAN 以相似度×性能核的行列式点过程（DPP）损失驱动无条件全局高性能多样生成，PcDGAN 则继承该核骨架并将质量语义改为经 LLETS 映射的条件误差质量，同时引入奇异邻域损失与条件嵌入以应对连续标签稀疏与不均衡。两者分别对应“优化型全局多样生成”与“逆映射型固定条件切片多样生成”，若迁移至潜空间需核验 RBF 距离与真实几何差异的一致性，且带约束的复合优化目标原论文未直接实现。**
+
 ## 1. 最核心的关系
 
 两篇论文不是两个平行方法，而是很清楚的**方法继承链**：

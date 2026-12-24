@@ -30,6 +30,10 @@ tags:
 > [!abstract] 摘要译述（依据 arXiv v6）
 > 标准 Self-Attention 可以解释为两层 fast-weight 多层感知机（Multi-Layer Perceptron，MLP）：权重来自当前序列的 Key/Value，隐藏层宽度等于上下文 token 数 $N$，因此难以扩展至长序列。以此为出发点，论文把高效注意力统一为两类 fast-weight 扩展策略：Routing（路由，只读取一部分原始权重）和 Compression（压缩，将大量原始权重提炼成小型共享模块）；提出涵盖策略、专家类型、专家数量、专家构造和路由拓扑的五维分类。新方法 Mixture-of-Top-k Attention（MiTA）先通过少量 landmark queries 探测全体 Key/Value，将其聚合为一个全局共享专家，同时为每个 landmark 检索 top-k 的原始 Key/Value，构成可变形且可复用的稀疏专家；各原始 query 一直访问共享专家，另外稀疏访问所选专家。在 ImageNet-1K、ADE20K 和 Long Range Arena 上验证了准确率与运行效率，并分析了 token-pruning 现象与不同注意力算法之间的迁移。
 
+# 一句话定位
+
+**MiTA 在 fast-weight 视角下用 $m$ 个 Landmark Query 同时构造全局压缩共享专家与可复用 Top-k 原始 KV 稀疏专家，将每个 query 的注意力访问量由 $N$ 压至 $m+ks$（同一 Softmax 合并执行），在 LRA 长序列基准上将总训练时间减少约 77%（10.6h → 2.4h，平均分 58.91 vs 58.19），并配合 DWC/Gate 在 ImageNet-1K 上超越标准 DeiT。** **硬边界：复杂度依赖受控的 $m,k,s$ 且存在不规则 Top-k gather 访存开销；原生无 DWC/Gate 的 MiTA 视觉分类与替换式 ADE20K 分割（mIoU 降 1.2–2.8 点）存在精度损失，且尚未覆盖 LLM 解码阶段与非结构三维 PDE/CFD 验证。**
+
 # 一句话结论
 
 **MiTA 将 Attention 解释为“输入生成的一次性 MLP”，但其算法创新并不是替换成普通 MLP，而是把长度为 $N$ 的动态 Key/Value 权重拆成：全局压缩的共享专家 + $m$ 个由内容决定的 top-k 稀疏专家，然后让查询只读其中很小一部分。**

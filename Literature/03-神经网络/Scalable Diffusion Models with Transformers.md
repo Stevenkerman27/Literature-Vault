@@ -6,13 +6,14 @@ authors:
 year: 2023
 venue: "Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)"
 doi: "10.1109/ICCV51070.2023.00387"
-source: "/mnt/data/DiT.pdf"
+source: "未提供本地 PDF；原文 https://doi.org/10.1109/ICCV51070.2023.00387"
 tags:
   - diffusion
   - transformer
   - DiT
   - latent-diffusion
   - conditional-generation
+status: read
 ---
 
 > [!abstract] 原文摘要翻译

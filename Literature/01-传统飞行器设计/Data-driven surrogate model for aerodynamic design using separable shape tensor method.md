@@ -14,6 +14,10 @@ source: "D:\\3D\\Projects\\Papers\\storage\\9JN85TC4\\Pang 等 - 2024 - Data-dri
 > [!abstract] 摘要直译
 > 随着设计变量维度增加以及约束日益复杂，代理模型优化（SBO）的有效性受到限制。传统的线性和非线性降维算法主要以各种形式分解由设计变量或目标函数构成的数学矩阵；在此过程中，无法保证设计空间的平滑性，且还需要在优化中加入额外约束函数，从而增加计算成本。本文提出一种新的参数化方法，同时改善 SBO 的这两个问题。该参数化通过在 Grassmann 子流形内解耦仿射变换（缩放、旋转、剪切和平移），使翼型的物理信息能够在高维空间中被分别表示。在此基础上，采用主测地分析（PGA）实现几何控制、压缩设计空间、减少设计变量数量和维度，并提高代理优化过程中的预测性能。为进行比较，论文以保留 95% 能量定义降维空间，并以跨声速 RAE 2822 为示例。该方法显著提高了代理模型的优化效率，同时能够有效施加几何约束。在三维问题中，它可以同时设计飞机不同部件的平面形状及高阶扰动变形。应用于 ONERA M6 机翼时，优化后升阻比达到 18.09，较基准构型提高 27.25%；传统代理模型优化仅提高 17.97%，由此展示了该方法的优势。
 
+# 一句话定位
+
+**本文面向跨声速翼型与三维机翼的高维代理模型优化（SBO），以有序采样的截面坐标矩阵（可附加展向扭转变量）为输入，先经 Landmark Affine Standardization（LAS）将仿射变换与高阶局部形状解耦，再在 Grassmann 流形切空间上执行主测地分析（PGA，保留 95% 能量）降维并接入 Kriging-EI-GA 优化闭环。** **RAE 2822（18 维 CST 降至 8 维）在 `70` 次 CFD 内达升阻比 `75.83`（常规 SBO 需 `158` 次达 `75.80`），ONERA M6（48 维降至 `24+2` 维扭转）升阻比提升 `27.25%`（`18.093` vs 常规 SBO `17.97%`）并大幅收窄几何偏离，但依赖一致地标点对应、仅近似维持训练分布可行性且能量截断可能损失对激波敏感的小方差模态。**
+
 ## 问题与动机
 
 代理模型优化以 Kriging 等近似模型替代昂贵的 CFD，再通过无梯度全局搜索寻找气动外形。但样本数量会随设计变量维数迅速增长。传统 CST 或 Hicks-Henne 参数化直接扰动坐标/多项式系数，把局部弯度变化和整体缩放、旋转、剪切混在同一空间；随机样本因而常违反面积、厚度等几何约束，传统 SBO 还需训练额外的约束代理模型。
@@ -84,7 +88,7 @@ LAS 表示是 Grassmann 流形上的点，不应直接以欧氏直线做 PCA 插
 ## 关联
 
 - 基础方法：[[Separable shape tensors for aerodynamic design]]
-- 主题：[[Aerodynamic shape optimization]]、[[Surrogate-based optimization]]、[[Grassmann manifold]]、[[Principal geodesic analysis]]
+- 主题：Aerodynamic shape optimization、Surrogate-based optimization、Grassmann manifold、Principal geodesic analysis
 
 ## 跨文献关联导航（2026-10-15 整理）
 

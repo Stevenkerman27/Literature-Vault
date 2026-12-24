@@ -15,11 +15,15 @@ tags:
   - deep-neural-network
   - multiobjective-optimization
 status: read
-source: D:\3D\Projects\Papers\storage\VLSZR9QK\Karali 等 - 2024 - Advanced UAV Design Optimization Through Deep Learning-Based Surrogate Models.pdf(原文已删除)
+source: "未提供本地 PDF；原文 https://doi.org/10.3390/aerospace11080669"
 ---
 
 > [!abstract] 摘要直译
 > 无人机（Unmanned Aerial Vehicle，UAV）的概念设计面临显著的多学科挑战，需要同时优化气动与结构性能、隐身性和推进效率。本文通过将深度神经网络（Deep Neural Network，DNN）与多目标遗传算法相结合来优化无人机构型，以应对这些挑战。所提出的框架通过估计不同运行需求所需的关键性能指标，使设计备选方案能够得到全面评估。与传统方法相比，该设计过程的计算时间提升超过三个数量级。研究结果表明，该框架能够为多种任务场景优化 UAV 设计，包括情报、监视与侦察（Intelligence, Surveillance and Reconnaissance，ISR）、战斗空中巡逻（Combat Air Patrol，CAP）和防空压制（Suppression of Enemy Air Defenses，SEAD）等专门任务。一个案例研究展示了这种灵活性与适应性：该方法能在气动效率、隐身性和结构重量之间权衡，并将 UAV 构型定制为符合具体运行需求的方案。此外，结果表明，在设计早期阶段引入人工智能可促进快速原型开发和航空航天工程创新。因此，本文证明了人工智能驱动优化有望通过为复杂工程问题提供稳健而有效的工具，革新 UAV 设计。
+
+# 一句话定位
+
+**本文面向高亚声速 UAV 概念阶段的多学科设计优化（MDO），以 OpenVSP 参数化几何及含 Helmbold–Diederich 升力斜率在内的物理派生特征为输入，通过低阶耦合分析（可压缩面元法+经验阻、简化梁壳 FEM、PO 射线追踪及 Breguet 重量闭合）生成训练表，再以多组独立 MLP 代理配合 NSGA-II 求解升阻比、平均 RCS 与空重的帕累托前沿。** **测试集各指标 $R^2$ 达 `0.9929`–`0.9971`、训练后在线优化仅需 `4`–`5 s`（约快三个数量级）并给出适配 ISR/SEAD/CAP 的折中构型，但低阶物理标签、未披露的离线样本生成预算及缺少代表点回代原物理模型的闭环验证限制了其定型可靠性。**
 
 ## 问题与动机
 

@@ -5,7 +5,7 @@ authors:
 year: 2026
 venue: "arXiv (cs.LG)"
 doi: "10.48550/arXiv.2608.18025"
-source: "/mnt/data/2608.18025v2.pdf"
+source: "未提供本地 PDF；原文 https://arxiv.org/abs/2608.18025v2"
 arxiv: "2608.18025v2"
 tags:
   - tokenization
@@ -14,10 +14,15 @@ tags:
   - symbolic-music
   - representation-learning
   - information-theory
+status: read
 ---
 
 > [!abstract] 原文摘要翻译
 > GPT 风格模型依赖有限、可复用的 token 词表，因此 token 接口本身就是现代序列建模的重要组成部分。符号音乐天然由离散音符事件以及和弦、动机、乐句等重复结构组成，看起来非常适合 token 化；但离开自然语言后，每个领域都必须自行决定 token 接口应该表示什么，以及 token 化应该推进到什么程度。本文以**预测码长（predictive codelength）**为共同判据，提出 **Effectiveness–Losslessness Framework（有效性–无损性框架）**。其中，**Fact–Token Boundary（事实–Token 边界）**决定哪些由观测本身确定的结构应进入静态 token 接口；进入接口后，可以再通过 BPE（Byte Pair Encoding，字节对编码）等方式对载体进行可逆重编码。**Token–State Boundary（Token–状态边界）**则规定 token 化应该在何处停止：依赖上下文才能确定的关系，不应由 tokenizer 预先固定，而应留给模型的 contextual state（上下文状态）计算。作者在符号音乐上进行多随机种子受控实验，并在独立语料上复现时间坐标干预方向。显式音乐时间、调性框架规范化和音高分解均降低预测码长；固定五度圈几何反而增加预测码长；BPE 虽使载体序列长度减少 56.8%，却在所有随机种子上增加预测码长。论文据此主张：tokenization 的质量不能由“是否可逆”或“序列是否更短”单独判断，而应由**预测计算被分配在静态表示、载体编码和上下文状态中的位置**来判断。
+
+# 一句话定位
+
+**本文以资源受限每事实预测码长 $\mathcal{L}_{P,\mathcal{Q},\mathcal{B}}$ 为统一判据，提出区分坐标构造（Fact–Token）、载体编码（BPE）与关系承诺（Token–State）的 Effectiveness–Losslessness 框架：在 Pop1K7 匹配干预下，显式音乐时间（$-0.848$ bits/fact，降 11.92%）、调性规范化（含 4-bit 旁信息净省 $0.091$ bits/fact）与音高分解（$-0.032$ bits/fact）有效降低码长，而预固定五度圈几何引入 $+0.098$ bits/fact 关系超额，BPE 虽缩序列 56.8% 却使预测码长反增 $+0.811$ bits/fact。** **硬边界：所有结论仅在特定数据分布、16 层窄 Transformer 与预算 $(P,\mathcal{Q},\mathcal{B})$ 的同族匹配干预下成立（非完整 MDL 或无条件定理），仅测了两种固定音高几何与单组 BPE，且独立 ComMU 复现尚处于未收敛阶段。**
 
 > [!note] 图像说明
 > 本笔记重新依据论文 PDF 的渲染页面核对了图 1、图 2 和图 4 的布局、颜色、箭头、误差棒和数值。当前运行时仍不能把用户上传 PDF 的原始图像字节直接导出到 Obsidian 包，因此 `assets/` 中是根据论文原图逐项复刻的高保真图形资产，而不是原 PDF 的像素级裁切；正文中的图号与论文一致。

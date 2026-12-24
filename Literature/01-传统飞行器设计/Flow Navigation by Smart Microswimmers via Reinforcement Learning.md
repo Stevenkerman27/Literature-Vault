@@ -9,17 +9,22 @@ year: 2017
 venue: "Physical Review Letters"
 doi: "10.1103/PhysRevLett.118.158004"
 erratum_doi: "10.1103/PhysRevLett.128.209901"
-source: "/mnt/data/Colabrese 等 - 2017 - Flow Navigation by Smart Microswimmers via Reinforcement Learning.pdf"
+source: "未提供本地 PDF；原文 https://doi.org/10.1103/PhysRevLett.118.158004"
 tags:
   - reinforcement-learning
   - microswimmer
   - gyrotaxis
   - flow-navigation
   - Taylor-Green-flow
+status: read
 ---
 
 > [!abstract] 摘要
 > 智能主动粒子可以通过简单的机械线索获得对流体环境的有限认识，并控制自己的优选转向方向。它们的目标是在可能时利用背景流，学习更有效的导航方式。本文以“智能重力定向游动者”为例：粒子在流体力学约束下，需要在有限时间尺度内尽可能上升。数值实验表明，仅凭与环境的反复交互，游动者就能学到近似最优策略。即使无控制的重力定向粒子会被流动结构困住，强化学习（Reinforcement Learning, RL）仍能找到有效的脱困和上升策略；而这些策略具有明显的非直觉性，难以事先凭经验设计。论文的核心意义是证明：强化学习可以用来描述复杂流动中的自适应行为，并可作为未来“智能微游动器”自主导航控制的一种概念验证框架。
+
+# 一句话定位
+
+**本文面向二维稳态 Taylor–Green 涡旋流中易被回流区困住的无惯性微游动体净上升导航问题，仅以 3 档局部涡量与 4 象限当前朝向构成的 `12` 个粗离散状态为输入、4 个优选游动方向为动作，采用状态切换事件触发与净高度增量奖励的表格型 Q-learning 学习脱困与借流上升策略。** **在原困陷及随机运动参数区实现 `10^2`–`10^3%` 量级的相对上升增益，且在中等流场扰动（$\beta=0.7/0.5$）下仍保留 `385%`/`123%` 正收益，但受限于二维点粒子与实验室系绝对方向感知，在强扰动（$\beta=0.1$）下负迁移至 `-72%` 且关键超参数未在主文中列出。**
 
 ## 一句话概括
 

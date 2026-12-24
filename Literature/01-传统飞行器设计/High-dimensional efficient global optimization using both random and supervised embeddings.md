@@ -9,7 +9,7 @@ authors:
 year: 2023
 venue: "AIAA AVIATION 2023 Forum"
 doi: "10.2514/6.2023-4448"
-source: "/mnt/data/Priem 等 - 2023 - High-dimensional efficient global optimization using both random and supervised embeddings.pdf"
+source: "未提供本地 PDF；原文 https://doi.org/10.2514/6.2023-4448"
 aliases:
   - "EGORSE"
 tags:
@@ -19,10 +19,15 @@ tags:
   - random-embedding
   - supervised-embedding
   - PLS
+status: read
 ---
 
 > [!abstract] 摘要翻译
 > 贝叶斯优化（Bayesian Optimization，BO）是求解昂贵黑箱优化问题的强大策略之一，但传统 BO 受维数灾难影响，通常只适用于低维问题。本文面向高维优化，引入低维线性嵌入子空间，并在优化过程中自适应学习这些嵌入。提出的方法称为 EGORSE（Efficient Global Optimization coupled with Random and Supervised Embedding，结合随机与监督嵌入的高效全局优化），以自适应方式组合随机线性嵌入和监督线性嵌入。作者在设计变量数为 10–600 的学术算例上，将 EGORSE 与多种先进算法比较。结果表明，EGORSE 在 CPU 时间和昂贵黑箱调用次数两方面均具有解决高维黑箱优化问题的潜力。
+
+# 一句话定位
+
+**本文面向高维（`d=10`–`600`）且假定具备低有效维数的昂贵无梯度黑箱优化，以归一化域 $\Omega=[-1,1]^d$ 为输入，提出 EGORSE 自适应组合监督线性嵌入（最佳为 PLS）与随机高斯嵌入，并将投影包围盒内不可映回原空间的区域改写为约束 BO 问题（由 GP 学习可达性约束），从而把反向映射二次规划延迟到最终候选点求解。** **在 100 维 Modified Branin 上 CPU 耗时显著低于 RREMBO/TuRBO/EGO-KPLS（后者均超 `8 h`）且在嵌入方法中收敛最优，但在 600 维 Rover（真实有效维数 60）上因人工固定 $d_e=2$ 远未达已知最优 `-5`、按评估次数计样本效率仍逊于 EGO-KPLS/TuRBO，且暂未处理原始昂贵工程约束。**
 
 ## 一句话总结
 
@@ -333,15 +338,15 @@ HESBO 使用极稀疏的哈希嵌入：每个原始维度随机映射到一个�
 
 ## 关联
 
-- [[Bayesian Optimization]]
-- [[Gaussian Process]]
-- [[Expected Improvement]]
-- [[Constrained Bayesian Optimization]]
-- [[High-Dimensional Bayesian Optimization]]
-- [[Random Embedding]]
-- [[Partial Least Squares]]
-- [[Trust Region]]
-- [[Multidisciplinary Design Analysis and Optimization]]
+- Bayesian Optimization
+- Gaussian Process
+- Expected Improvement
+- Constrained Bayesian Optimization
+- High-Dimensional Bayesian Optimization
+- Random Embedding
+- Partial Least Squares
+- Trust Region
+- Multidisciplinary Design Analysis and Optimization
 
 ## 复现清单
 

@@ -20,7 +20,7 @@ year: 2022
 venue: "International Conference on Learning Representations (ICLR)"
 doi: "10.48550/arXiv.2107.14795"
 doi_note: "会议版本未注册独立 DOI；此处记录 arXiv 条目的 DOI"
-source: "/mnt/data/Perceiver IO.pdf"
+source: "未提供本地 PDF；原文 https://doi.org/10.48550/arXiv.2107.14795"
 tags:
   - paper
   - transformer
@@ -28,10 +28,15 @@ tags:
   - perceiver
   - multimodal
   - structured-output
+status: read
 ---
 
 > [!abstract] 摘要（原文翻译）
 > 机器学习的一个核心目标，是开发能够在尽可能多的数据领域中解决尽可能多问题的系统。然而，现有架构通常只能适用于少数典型场景，因为它们要么在架构中固化了特定领域与任务的假设，要么在大规模输入或输出上扩展性较差。本文提出 **Perceiver IO**：一种通用架构，可处理任意形式的数据，并使计算量随输入与输出规模线性增长。该模型在 Perceiver 的基础上加入灵活的查询机制，使网络能够生成具有不同尺寸和语义的输出，从而减少针对每个任务单独设计网络结构的需求。相同的架构在自然语言理解、视觉理解、多任务与多模态推理以及 StarCraft II 等任务上都取得了较强结果。代表性结果包括：在去除输入分词的情况下，Perceiver IO 在 GLUE 语言理解基准上超过基于 Transformer 的 BERT 基线；在没有显式多尺度对应机制的情况下，在 Sintel 光流估计上取得当时的先进结果。
+
+# 一句话定位
+
+**Perceiver IO 以 Read–Process–Write 拓扑（Cross-Attention 编码 $M$ 输入至固定 $N$ 潜变量 → $L$ 层潜空间 Self-Attention → 带语义的 $O$ 个 output queries 并行 Cross-Attention 解码）将输入/输出规模与主干深度彻底解耦，总复杂度降为 $\mathcal{O}([M+O+LN]NF)$（对 $M,O$ 线性），在免分词 byte-level GLUE（81.8）、Sintel 光流（1.81/2.42 EPE）与 StarCraft II 实体编码（降 72% FLOPs 保 87% 胜率）等跨域任务上通用有效。** **硬边界：输入端仍需一次性编码全部 $M$ 元素（百万级原始点构成瓶颈），输出端为并行无交互解码而非自回归生成，且共享潜空间存在多任务容量竞争。**
 
 ## 一句话概括
 

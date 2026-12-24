@@ -8,7 +8,7 @@ authors:
 year: 2018
 venue: "Chinese Journal of Aeronautics, 31(4): 643-659"
 doi: "10.1016/j.cja.2018.02.005"
-source: "/mnt/data/Qiu 等 - 2018 - Global aerodynamic design optimization based on data dimensionality reduction.pdf"
+source: "未提供本地 PDF；原文 https://doi.org/10.1016/j.cja.2018.02.005"
 tags:
   - aerodynamic-shape-optimization
   - dimensionality-reduction
@@ -17,10 +17,15 @@ tags:
   - genetic-algorithm
 aliases:
   - 基于数据降维的全局气动设计优化
+status: read
 ---
 
 > [!abstract] 摘要翻译
 > 在气动优化中，遗传算法等全局优化方法因更有机会获得全局最优解而受到重视。然而，当复杂问题需要大量设计变量时，其计算代价会变得难以承受，因此需要新的全局优化策略。本文将数据降维方法与全局优化相结合，构建一种新的优化系统，以提高传统全局优化的效率。该系统使用**本征正交分解**（Proper Orthogonal Decomposition, POD）降低设计空间维数，同时尽量保留原始设计空间的通用性；还提出一种代理模型样本计算加速方法，在保证足够精度的同时缩短计算时间。作者通过跨声速 RAE2822 翼型和 ONERA M6 机翼优化验证方法：设计变量分别由 20 个降至 10 个、由 42 个降至 20 个。新系统收敛更快，在约为传统方法三分之一的总时间内得到更优设计，显著降低了全局气动设计优化的总体成本。
+
+# 一句话定位
+
+**本文面向跨声速翼型（RAE2822）与三维机翼（ONERA M6）的高维无梯度全局减阻优化，以 FFD 控制点位移为原始输入，双重利用本征正交分解（POD）：在几何侧按约 99% 能量将设计变量压缩为模态系数训练 Kriging+GA 代理闭环，在流场侧用最相似样本流场与 POD-Kriging 预测提供更优 RANS 初场以加速收敛而不替代高保真终值。** **设计变量分别由 `20` 降至 `10` 与由 `42` 降至 `20`，减阻约 `11.2%` 与 `18.2%`，总耗时约缩短 `69.6%`（`6 h 16 min` vs `20 h 35 min`）与 `70.4%`（`71 h` vs `240 h`），但无监督 POD 按几何方差而非气动敏感度排序、超矩形模态界不等价于原可行域且新旧方案未严格控制相同样本数做独立消融。**
 
 ## 一句话结论
 
@@ -273,7 +278,7 @@ POD 方案相对基线减阻约 18.2%，传统方案约 17.3%。截面压力分�
 
 - **对高维气动优化，先压缩可搜索的几何自由度，再设计代理模型，通常比直接在原变量上堆样本更有效。**
 - **ROM 作为求解器预条件器或初值生成器**，比完全替代高保真模型更稳健：它将数据驱动模型的任务从“精确预测最终解”降低为“进入正确吸引域并减少迭代”。
-- 可将无监督 POD 替换或增强为带目标信息的降维，例如 [[主动子空间]]、偏最小二乘、监督式自编码器或基于气动力梯度的子空间，以避免“高几何能量但低气动价值”的模态排序问题。
+- 可将无监督 POD 替换或增强为带目标信息的降维，例如主动子空间、偏最小二乘、监督式自编码器或基于气动力梯度的子空间，以避免“高几何能量但低气动价值”的模态排序问题。
 - 对含激波问题，可按流态聚类后建立局部 POD 基，或使用非线性流形方法，减少单一线性子空间对移动间断的表示困难。
 - 更严格的消融实验应分别固定样本数、GA 评估预算与初场策略，以量化“降维”“代理训练样本减少”“CFD 初场加速”的独立收益。
 
@@ -294,12 +299,12 @@ POD 方案相对基线减阻约 18.2%，传统方案约 17.3%。截面压力分�
 
 - [[Aerodynamic design via control theory]]：梯度/伴随方法在大量设计变量下计算梯度高效，但更偏局部优化；本文代表无梯度全局优化通过降维降低成本的另一条路线。
 - [[High-dimensional efficient global optimization using both random and supervised embeddings]]：后续高维全局优化会进一步使用随机或监督嵌入；与本文无监督 POD 相比，监督嵌入可直接利用目标函数信息。
-- [[气动外形优化]]
-- [[本征正交分解]]
-- [[Kriging代理模型]]
-- [[降阶模型]]
-- [[遗传算法]]
-- [[自由形变参数化]]
+- 气动外形优化
+- 本征正交分解
+- Kriging代理模型
+- 降阶模型
+- 遗传算法
+- 自由形变参数化
 
 [^ghisu]: T. Ghisu, G. Parks, J. Jarrett, P. Clarkson, *Accelerating Design Optimization Via Principal Components Analysis*, DOI: 10.2514/6.2008-5855.
 [^toal]: D. J. J. Toal, N. W. Bressloff, A. J. Keane, C. M. E. Holden, *Geometric Filtration Using Proper Orthogonal Decomposition for Aerodynamic Design Optimization*, DOI: 10.2514/1.41420.

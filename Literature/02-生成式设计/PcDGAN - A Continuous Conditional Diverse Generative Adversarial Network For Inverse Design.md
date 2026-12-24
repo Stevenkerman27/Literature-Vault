@@ -7,13 +7,14 @@ authors:
 year: 2021
 venue: "KDD '21: Proceedings of the 27th ACM SIGKDD Conference on Knowledge Discovery and Data Mining"
 doi: "10.1145/3447548.3467414"
-source: "/mnt/data/PcDGAN_A_continuous_conditional_diverse_GAN_for_Inverse_Desisgn(1).pdf"
+source: "未提供本地 PDF；原文 https://doi.org/10.1145/3447548.3467414"
 tags:
   - generative-design
   - conditional-GAN
   - inverse-design
   - DPP
   - airfoil
+status: read
 ---
 
 > [!abstract] 摘要（原文翻译）

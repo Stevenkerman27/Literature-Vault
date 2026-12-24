@@ -5,6 +5,7 @@ status: abstract-reviewed
 created: 2026-11-11
 updated: 2026-11-11
 tags: [equivariance, neural-fields, geometry, conditional-generation, latent-representation]
+source: "未提供本地 PDF"
 ---
 
 # Grounding Continuous Representations in Geometry: Equivariant Neural Fields
@@ -14,6 +15,10 @@ tags: [equivariance, neural-fields, geometry, conditional-generation, latent-rep
 - **Source:** https://proceedings.iclr.cc/paper_files/paper/2025/hash/95a704bd2fdf8ef8242b4adcc7ce3c93-Abstract-Conference.html
 - **arXiv:** https://arxiv.org/abs/2406.05753
 - **Evidence:** publisher abstract and arXiv abstract checked; full mathematical construction not yet audited.
+
+# 一句话定位
+
+**[摘要级核查] Equivariant Neural Fields（ENFs）用带空间位置与方向的几何特征点集替代条件神经场的单一全局潜向量，并通过几何感知 cross-attention 强制潜表示与连续场满足一致的空间变换等变规律，以弥补全局潜变量缺乏局部性与方向推理能力的缺陷并在分类、重建与生成等任务上报告改进。** **边界前提：全文群作用、特征表示类型与理论误差界尚未审计；等变性仅保证指定几何对称性（不自动保障物理/装配合法性），在存在重力或来流方向等固定外部坐标语义的问题中不能直接套用无限制 $\mathrm{SE}(3)$ 等变假设。**
 
 ## 中文摘要
 

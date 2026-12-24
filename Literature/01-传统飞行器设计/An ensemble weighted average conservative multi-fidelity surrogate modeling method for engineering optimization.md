@@ -17,11 +17,15 @@ tags:
   - uncertainty-quantification
   - kriging
 status: read
-source: D:\3D\Projects\Papers\storage\ZQ2EZU2I\Hu 等 - 2022 - An ensemble weighted average conservative multi-fidelity surrogate modeling method for engineering o.pdf
+source: "未提供本地 PDF；原文 https://doi.org/10.1007/s00366-020-01203-8"
 ---
 
 > [!abstract] 摘要直译
 > 多保真度（Multi-Fidelity，MF）代理模型已被广泛用于工程优化问题中，通过替代计算代价高昂的仿真来降低设计成本。忽略由有限样本数引起的 MF 模型预测不确定性，可能得到不可行解。能够有效提高约束可行性的保守 MF 代理模型，是解决该问题的一种有前景的方法。本文提出一种集成加权平均（Ensemble Weighted Average，EWA）保守多保真建模方法，融合不同误差度量的性能。在所提方法中，对自助法（bootstrap）和均方误差法（Mean Squared Error，MSE）进行合理加权，以计算 MF 代理模型的安全裕度。两种度量的权重通过一个优化问题确定，该问题考察二者在样本点不同子集上的表现。通过若干数值算例和压力容器设计问题说明了所提方法的有效性。结果表明，所提方法在不同问题中构建的保守 MF 代理模型比其他方法更准确。此外，将构建的保守 MF 代理模型用于优化问题，能够在保证最优解可行性的同时得到更准确的最优解。
+
+# 一句话定位
+
+**本文面向有限高保真样本下的工程约束优化问题，以连续设计变量及高/低保真仿真数据为输入，在改进层级克里金（IHK）多保真代理上仅对约束施加结合全局自助法裕度 $S_B$ 与局部 GP 方差 MSE 裕度 $S_M(x)$ 的集成加权平均（EWA）安全裕度，并通过 HF 子样本留出真实误差以 SQP 校准组合权重。** **在 30 HF + 80 LF 的压力容器算例（95% 置信水平）中，OCMF-EWA 与纯自助法均达 `100%`（20/20）可行率（普通 MF 仅 `70%`、MSE 仅 `80%`），同时将平均材料消耗从 `0.1558` 降至 `0.1474`，但该方法依赖样本内重划分误差、在两度量同向失配或未见失效区不具严格可靠性保证，且高维反复拟合 IHK 计算成本较高。**
 
 ## 问题与动机
 

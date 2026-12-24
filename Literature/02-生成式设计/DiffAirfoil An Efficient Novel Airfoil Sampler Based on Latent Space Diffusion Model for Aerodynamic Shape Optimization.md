@@ -14,6 +14,10 @@ source: "D:\\3D\\Projects\\Papers\\storage\\RV3D5LJE\\Wei 等 - DiffAirfoil An E
 > [!abstract] 摘要直译
 > 基于代理模型的优化被广泛用于气动外形优化，其有效性取决于能否对设计空间进行有代表性的采样。然而，传统采样方法难以有效采样高维设计空间。本文提出 DiffAirfoil：一种新的翼型采样方法，其基础是在自动学习得到的潜空间中进行扩散。DiffAirfoil 的数据效率很高，相较于生成对抗网络，只需显著更少的训练几何体。它通过自动参数化保证采样翼型的有效性。我们证明，DiffAirfoil 能生成多样且有效的二维翼型；同时，无需适配或重新训练即可进行条件生成。全面的基准测试表明，本方法在数据效率、实现难度和条件满足性方面具有显著优势。因此，DiffAirfoil 有望提高气动外形优化任务中代理模型的采样效率。
 
+# 一句话定位
+
+**本文针对固定拓扑二维封闭翼型轮廓（以 NACA-0012 为模板经 256 维潜码 MLP 位移变形），先用潜空间模型 LSM（Chamfer 距离+$L_2$ 正则）建立连续有效几何流形，再在潜空间训练无条件 DDPM（$T=100$），并可在去噪步直接注入面积/厚度等可微几何约束梯度实现免重训条件引导（CLSDM）。该方法在 50–1000 个 UIUC 翼型小样本下显著缓解 GAN/CGAN 模式坍塌并提升后续代理优化精度（$Ma=0.85$ 真实 $L/D=7.7188$，轨迹 $R^2=0.9620$），但仅限二维固定模板拓扑与可微几何量引导，不替代 CFD 评估且未覆盖三维拓扑或不可微工程约束。**
+
 ## 问题与动机
 
 代理模型优化（Surrogate-Based Optimization，SBO）的成败首先受训练集限制：如果训练翼型没有覆盖优化过程会经过的形状区域，代理模型即使在已有样本上误差很小，也会在优化器真正关心的区域给出错误梯度或错误最优点。传统的拉丁超立方采样（Latin Hypercube Sampling，LHS）通常在人工参数化系数中均匀取点；当系数很多时，均匀并不等于翼型几何合理，所得样本既可能出现不光滑或不合弦长对齐的轮廓，也高度依赖人为设定各系数的取值范围。
@@ -107,9 +111,9 @@ $$
 
 ## 关联
 
-- 自动参数化前作：[[Automatic Parameterization for Aerodynamic Shape Optimization via Deep Geometric Learning]]、[[Latent Representation of CFD Meshes and Application to 2D Airfoil Aerodynamics]]
-- 生成与优化主题：[[Diffusion model]]、[[Generative design]]、[[Airfoil design]]、[[Surrogate-based optimization]]
-- 对比思路：[[Generative Adversarial Networks]]、[[Data-driven surrogate model for aerodynamic design using separable shape tensor method]]
+- 自动参数化前作：[[Automated Parameterization for Aerodynamic Shape Optimization via Deep Geometric Learning|DeepGeo]]、[[Latent Representation of CFD Meshes and Application to 2D Airfoil Aerodynamics]]
+- 生成与优化主题：Diffusion model、Generative design、Airfoil design、Surrogate-based optimization
+- 对比思路：Generative Adversarial Networks、[[Data-driven surrogate model for aerodynamic design using separable shape tensor method]]
 
 ## 跨文献关联导航（2026-10-15 整理）
 

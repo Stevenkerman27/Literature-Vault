@@ -11,7 +11,7 @@ authors:
 year: 2025
 venue: "Chinese Journal of Aeronautics, 38(10), 103628"
 doi: "10.1016/j.cja.2025.103628"
-source: "/mnt/data/Yu 等 - 2025 - Predicting unsteady hydrodynamic performance of seaplanes based on diffusion models.pdf"
+source: "未提供本地 PDF；原文 https://doi.org/10.1016/j.cja.2025.103628"
 aliases:
   - 基于扩散模型的水上飞机非定常水动力性能预测
 tags:
@@ -21,10 +21,15 @@ tags:
   - seaplane
   - hydrodynamics
   - surrogate-model
+status: read
 ---
 
 > [!abstract] 原文摘要翻译
 > 获取水上飞机的非定常水动力性能对总体设计十分重要。现有水池试验与 CFD 数值模拟成本高、周期长，而非定常水动力性能又具有强非线性、复杂分布和明显的时间依赖，因此难以用普通回归模型准确预测。本文提出**时间卷积扩散模型**（Temporal Convolutional Diffusion Model，TCDM）：在**无分类器引导扩散模型**（Classifier-Free Guided Diffusion Model，CFGDM）框架下，以水上飞机设计参数为条件，使用基于**时间卷积网络**（Temporal Convolutional Network，TCN）的去噪模块学习非定常水动力时间序列中的噪声分布与时间特征。模型从高斯噪声开始逐步反向去噪，生成给定设计参数下的水动力性能曲线。基于 CFD 数据的实验表明，TCDM 在着水和滑行阶段均获得较高预测精度和泛化性能，并优于 LSTM、GRU 与改进 TCN。该方法可在保持较高精度的同时大幅缩短水上飞机性能评估时间。
+
+# 一句话定位
+
+**本文面向水上飞机着水（120 帧）与滑行（258 帧）阶段的完整非定常水动力时间序列预测，以 4 维设计/工况参数（斜升角、后前体长比、波长、速度）为条件，在无分类器引导扩散（CFGDM）框架下采用 7 层大膨胀率（`1`–`729`）因果残差 TCN 替代 U-Net 作为去噪网络，由高斯噪声逐步反向生成性能曲线。** **单次评估着水垂向加速度与滑行姿态角 $R^2$ 达 `0.9852`/`0.9894`，多轮平均 MAE 较最佳时序基线 GRU/LSTM 分别降低约 `4.8%`/`14.0%`（推理 `3.18`–`5.15 s` vs CFD 26–34 天），但仅含 220 组无实验验证的 CFD 样本、仅报告 8 项指标中的 2 项、缺失噪声日程/引导强度等复现细节且未量化采样不确定度。**
 
 ## 一句话概述
 
@@ -384,16 +389,16 @@ TCN 和噪声步编码分别可追溯到以下基础工作：
 
 ## 关联
 
-- [[扩散模型]]
-- [[Classifier-Free Guidance]]
-- [[时间卷积网络]]
-- [[条件生成模型]]
-- [[时间序列生成]]
-- [[CFD 代理模型]]
-- [[水上飞机水动力学]]
-- [[非定常载荷预测]]
-- [[工程设计空间探索]]
-- [[不确定性量化]]
+- 扩散模型
+- Classifier-Free Guidance
+- 时间卷积网络
+- 条件生成模型
+- 时间序列生成
+- CFD 代理模型
+- 水上飞机水动力学
+- 非定常载荷预测
+- 工程设计空间探索
+- 不确定性量化
 
 ## 跨文献关联导航（2026-10-15 整理）
 

@@ -5,7 +5,7 @@ authors:
 year: 2026
 venue: "arXiv preprint arXiv:2603.10123 [cs.LG]"
 doi: "10.48550/arXiv.2603.10123"
-source: "/mnt/data/U.pdf"
+source: "未提供本地 PDF；原文 https://doi.org/10.48550/arXiv.2603.10123"
 tags:
   - transformer
   - long-context
@@ -14,10 +14,15 @@ tags:
   - residual-connection
   - jacobian
   - rope
+status: read
 ---
 
 > [!abstract] 原文摘要翻译
 > “Lost in the Middle（迷失在中间）”现象指：大型语言模型从上下文开头和结尾检索信息时表现较好，而对位于上下文中部的信息表现显著下降，形成典型的 U 形性能曲线。既有解释常把这种现象归因于训练后形成的 Softmax 注意力伪影，或者 Rotary Position Embedding（RoPE，旋转位置嵌入）等位置编码带来的距离衰减。本文提出一个更强且更精确的结论：**U 形位置偏置在模型初始化时就已经存在，在任何训练发生之前、甚至在位置编码尚未产生有效影响时就存在。**作者把多层因果注意力建模为 Cesàro 矩阵的迭代幂，并在连续极限下推导出精确的闭式影响密度。因果掩码使梯度影响在提示开头出现对数发散的“Primacy Tail（首因尾部）”，而残差连接在最后一个 token 处产生一个孤立的 $O(1)$ “Recency Delta（近因 Delta 锚点）”。两端之间形成一个量级约为 $O\!\left(1/(H-1)!\right)$ 的中部“dead zone（死区）”，其中 $H$ 为网络深度，因此中间位置的信息检索和学习在结构上更困难。实验显示，未训练的 Qwen2 与 GPT-2 架构在 Step 0 就出现 U 形 Jacobian（雅可比）影响曲线，而且是否使用 RoPE 几乎不改变这一形状；进一步比较随机初始化与预训练模型发现，标准预训练虽然会学习局部的信息路由尖峰，却没有消除宏观 U 形谷底。本文并不声称这种偏置不可克服，也不声称修改 RoPE 没有价值，而是给出一个可解析的架构基线，以明确后续干预真正需要对抗的结构性偏置。
+
+# 一句话定位
+
+**本文将初始化期多层因果注意力的值路径建模为 Cesàro 矩阵 $M$ 与残差混合算子 $N=(1-\alpha)I+\alpha M$ 的 $H$ 次幂，在连续极限下给出闭式影响密度（开头 $(\ln 1/x)^{r-1}/(r-1)!$ 首因尾 + 末尾 $(1-\alpha)^H\delta(1-x)$ 近因锚 + 中部 $O(1/(H-1)!)$ 阶乘抑制死区），证明 U 形位置偏置在 Step 0 即已存在且与 RoPE 无关（Qwen2/GPT-2 初始化实测 Jacobian 与理论曲线 Spearman $\rho=0.99$、Wasserstein $W=0.02$），标准预训练仅叠加局部尖峰而未填平宏观谷底。** **硬边界：精确解析推导仅适用于初始化宽网络极限下的线性 Value Pathway（不含训练后非线性 Score Pathway），且 Jacobian 标量探针范数是路由敏感度代理而非真实检索准确率本身。**
 
 ## 一句话结论
 
@@ -734,15 +739,15 @@ Jacobian 衡量局部一阶敏感度，并不直接等于模型能否从中间�
 # 17. 关联
 
 - [[Lost in the Middle]]
-- [[Attention Sink]]
-- [[Long Context Transformer]]
-- [[Causal Mask]]
-- [[Residual Connection]]
-- [[RoPE]]
-- [[Jacobian]]
-- [[Attention Rollout]]
-- [[Grouped-Query Attention]]
-- [[NaturalQuestions]]
+- Attention Sink
+- Long Context Transformer
+- Causal Mask
+- Residual Connection
+- [[RoFormer - Enhanced Transformer with Rotary Position Embedding|RoPE]]
+- Jacobian
+- Attention Rollout
+- Grouped-Query Attention
+- NaturalQuestions
 
 ## 与已有 Transformer 理解的直接连接
 

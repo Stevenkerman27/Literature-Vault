@@ -10,7 +10,7 @@ authors:
 year: 2022
 venue: "Proceedings of the 39th International Conference on Machine Learning (ICML), PMLR 162"
 doi: "10.48550/arXiv.2207.04632"
-source: "/mnt/data/SkexGen.pdf"
+source: "未提供本地 PDF；原文 https://doi.org/10.48550/arXiv.2207.04632"
 tags:
   - CAD
   - generative-model
@@ -19,10 +19,15 @@ tags:
   - VQ-VAE
   - discrete-latent
   - controllable-generation
+status: read
 ---
 
 > [!abstract] 摘要译文
 > 本文提出 **SkexGen**，一种面向计算机辅助设计（Computer-Aided Design, CAD）构造序列的自回归生成模型，重点处理由 **草图（sketch）+ 拉伸（extrude）** 操作组成的建模过程。模型使用彼此独立的 Transformer 编码器，将构造序列中的**拓扑变化、几何变化和拉伸变化**编码到三个解耦的离散码本中；随后，自回归 Transformer 解码器在给定码本向量的条件下生成具有相应属性的 CAD 构造序列。实验表明，这种解耦码本表示能够生成多样且高质量的 CAD 模型，同时增强用户对生成结果的控制能力，并支持高效的设计空间探索。
+
+# 一句话定位
+
+**本文面向层级化 sketch-and-extrude CAD 构造序列（含 Face 层与布尔运算，二维坐标 6-bit 量化至 $64\times 64$ 网格、旋转矩阵简化为 $\{-1,0,1\}$），采用解耦多码本 VQ-VAE 架构——用独立 Transformer 编码器将拓扑、几何、拉伸量化为 4+2+4=10 个离散码（码本 500/1000/1000），先经自回归 code selector 采样兼容码组合再通过交叉注意力条件化两个自回归 Transformer 解码器生成完整序列。3D CAD 生成达到 COV 83.6 / MMD 1.48 / JSD 0.81 且解耦码分类准确率达 99.8±0.1%（支持码混合与定向编辑），但受限于 sketch-and-extrude 命令子集、6-bit 离散精度、DeepCAD 轴对齐近似、自回归耗时（10,000 样本约 90 s）与离散插值跳变。**
 
 ## 1. 问题与动机
 

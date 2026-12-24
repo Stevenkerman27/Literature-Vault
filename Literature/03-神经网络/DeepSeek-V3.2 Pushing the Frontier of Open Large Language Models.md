@@ -16,13 +16,13 @@ updated: 2026-11-11
 > [!abstract] 摘要译述
 > DeepSeek-V3.2 旨在同时提升计算效率、推理和 Agent 能力。架构方面提出 DeepSeek Sparse Attention（DSA，DeepSeek 稀疏注意力），用轻量索引器为每个 Query 选择少量历史 Token，降低长上下文注意力成本；训练方面扩大强化学习计算，并构建大规模 Agent 任务合成流水线。本文的重要价值在于把稀疏注意力从推理期技巧推进为经过继续预训练适配的模型架构。
 
-# 核心定位
+# 一句话定位
 
-**DSA 不是简单地把 Attention 矩阵随机置零，而是学习一个索引器，对历史 Token 进行内容相关的 Top-K 选择，再让主注意力只处理被选中的历史位置。**
+**面向 128K 以上长上下文全注意力的二次计算瓶颈，DeepSeek-V3.2 在 MLA 的 MQA 模式下提出基于轻量 Lightning Indexer 的内容相关 Top-$K$ 稀疏注意力（DSA），经 Dense Warm-up 与 Sparse Training 两阶段继续预训练适配，将主注意力复杂度由 $O(L^2)$ 降至 $O(LK)$ 且未观察到明显精度退化，但 Indexer 自身仍保留低常数项的 $O(L^2)$ 扫描且不能免训练直接替换稠密注意力。**
 
 ## 1. 问题与动机
 
-在长度为 L 的序列上，标准全注意力的主要计算复杂度随 L 平方增长。即使采用 MLA 压缩 KV Cache，长上下文时仍然需要处理大量历史 KV 条目。
+在长度为 $L$ 的序列上，标准全注意力的主要计算复杂度随 $L^2$ 增长。即使采用 MLA 压缩 KV Cache，长上下文时仍然需要处理大量历史 KV 条目。
 
 稀疏注意力可以减少每个 Query 实际读取的历史位置，但直接稀疏化会遇到两个问题：
 
@@ -35,14 +35,16 @@ DSA 的目标是用低成本 Indexer 学习稀疏选择，并通过继续预训�
 
 ### 2.1 Lightning Indexer
 
-DSA 包含 Lightning Indexer 和 Fine-Grained Token Selection 两个组件。对当前 Query Token h_t 与历史 Token h_s，Indexer 计算相关性分数：
+DSA 包含 Lightning Indexer 和 Fine-Grained Token Selection 两个组件。对当前 Query Token $h_t$ 与历史 Token $h_s$，Indexer 计算相关性分数：
 
-\[
+$$
 I_{t,s}=\sum_j w^I_{t,j}\operatorname{ReLU}
 \left((q^I_{t,j})^\top k^I_s\right).
-\]
+$$
 
-其中索引 Query、Key 和权重由隐藏状态投影得到。Indexer 使用少量 Head，并采用 ReLU 以提升吞吐。随后对每个 Query 选择分数最高的 Top-K 历史 Token，主注意力只在选中集合上计算。
+**通俗解释：** $q^I_{t,j}$ 与 $k^I_s$ 分别是索引器第 $j$ 个头的低维 Query 和被各头共享的 Key，$w^I_{t,j}$ 是第 $j$ 个头对当前 Token 的可学习加权系数，$I_{t,s}$ 是历史位置 $s$ 对当前位置 $t$ 的汇总重要性得分。公式用轻量点积加 $\operatorname{ReLU}$ 激活快速筛选 Top-$K$ 历史位置，仅让主注意力读取被选中集合；由于仍需遍历历史 $s$，索引器复杂度仍为 $O(L^2)$，只是凭借小维度、少头数与 FP8 计算大幅压缩常数项。
+
+其中索引 Query、Key 和权重由隐藏状态投影得到。Indexer 使用少量 Head，并采用 ReLU 以提升吞吐。随后对每个 Query 选择分数最高的 Top-$K$ 历史 Token，主注意力只在选中集合上计算。
 
 ### 2.2 在 MLA 下实例化 DSA
 
@@ -61,9 +63,9 @@ I_{t,s}=\sum_j w^I_{t,j}\operatorname{ReLU}
 
 ### 2.4 复杂度边界
 
-DSA 主注意力部分从 O(L²) 降为 O(LK)，其中 K 远小于 L。但 Lightning Indexer 本身仍然需要对历史位置打分，复杂度仍为 O(L²)，只是其 Head 数和维度较小，并且可用 FP8 实现。
+DSA 主注意力部分从 $O(L^2)$ 降为 $O(LK)$，其中 $K$ 远小于 $L$。但 Lightning Indexer 本身仍然需要对历史位置打分，复杂度仍为 $O(L^2)$，只是其 Head 数和维度较小，并且可用 FP8 实现。
 
-因此准确表述应是：**DSA 将主注意力的二次计算压缩为稀疏计算；索引器仍保留二次扫描，但其常数项显著更小。** 不应宣称整个算法严格变成纯 O(LK)。
+因此准确表述应是：**DSA 将主注意力的二次计算压缩为稀疏计算；索引器仍保留二次扫描，但其常数项显著更小。** 不应宣称整个算法严格变成纯 $O(LK)$。
 
 ## 3. 实验设置与结果
 
@@ -82,7 +84,7 @@ DSA 主注意力部分从 O(L²) 降为 O(LK)，其中 K 远小于 L。但 Light
 
 ## 5. 局限与启发
 
-- Indexer 仍保留 O(L²) 扫描；它的常数较小，但不是免费操作。
+- Indexer 仍保留 $O(L^2)$ 扫描；它的常数较小，但不是免费操作。
 - Top-K 选择质量决定主注意力能否保留关键历史信息；选择遗漏会造成不可逆的信息损失。
 - 训练需要 Dense Warm-up 和 Sparse Training，不能假设把稠密模型推理时替换成 DSA 就能无损运行。
 - 论文的效率结果依赖专门的 Indexer Kernel、FP8 和部署优化；需要在目标硬件上分别测试 Prefill 与 Decode。

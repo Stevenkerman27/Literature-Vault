@@ -8,17 +8,22 @@ authors:
 year: 2016
 venue: "Proceedings of the National Academy of Sciences of the United States of America (PNAS)"
 doi: "10.1073/pnas.1606075113"
-source: "/mnt/data/Reddy 等 - 2016 - Learning to soar in turbulent environments.pdf"
+source: "未提供本地 PDF；原文 https://doi.org/10.1073/pnas.1606075113"
 tags:
   - reinforcement-learning
   - turbulent-flow
   - thermal-soaring
   - autonomous-glider
   - flow-navigation
+status: read
 ---
 
 > [!abstract] 摘要翻译
 > 鸟类和滑翔机利用温暖的上升大气气流（thermals，热气流）以较低能量消耗爬升到接近低层云底的高度，这种热气流滑翔（thermal soaring）尤其常见于迁徙鸟类。有效利用上升热气流需要长期决策，而热气流形成又不可避免地伴随强烈湍流，因此滑翔本质上是在复杂、强波动环境中的导航问题。本文用湍流对流的数值模型模拟大气边界层，并结合无模型、基于经验的强化学习训练滑翔机。学习得到的策略在中等和强湍流下仍能有效工作；随着湍流增强，滑翔机采用越来越保守的策略，从而定量体现高不确定性环境中可承受风险的变化。强化学习同时揭示了在湍流环境中实现有效滑翔控制所需的关键感觉—运动线索。
+
+# 一句话定位
+
+**本文面向三维 Rayleigh–Bénard 湍流对流（$Ra=10^8, Pr=0.7$）及运动学湍流场中无动力滑翔机的单热气流盘旋爬升控制，以 3 档离散化的局部观测量（最优组合为垂直风加速度 $a_z$ 与左右翼垂直风差力矩代理 $\tau$）为输入，采用表格式同策略 SARSA（退火 softmax 探索）配合局部塑形奖励 `R=u_z+Ca_z` 控制离散坡度角变化并学习长期回报（等效视野约 `100 s`）。** **仅约 `250` 个训练 episode 即收敛，`a_z+τ` 显著优于单独垂直风速 $u_z$ 或温度 $\theta$，且强湍流下策略自动提高触发门槛以过滤小尺度波动；但模拟瑞利数远低于真实大气（$10^{15}$–$10^{20}$），局限于单热气流粗离散坡度角控制、人工塑形奖励且尚无实飞验证。**
 
 ## 一句话结论
 
@@ -319,19 +324,19 @@ OU 过程是一个 stationary Gaussian Markov process（平稳高斯马尔可夫
 
 ## 关联
 
-- [[强化学习]]
-- [[SARSA]]
-- [[马尔可夫决策过程]]
-- [[湍流]]
-- [[Rayleigh–Bénard 对流]]
-- [[Boussinesq approximation]]
-- [[Kolmogorov turbulence]]
-- [[Ornstein–Uhlenbeck process]]
-- [[热气流滑翔]]
-- [[自主滑翔机]]
-- [[流动导航]]
-- [[风险敏感控制]]
-- [[分层强化学习]]
+- 强化学习
+- SARSA
+- 马尔可夫决策过程
+- 湍流
+- Rayleigh–Bénard 对流
+- Boussinesq approximation
+- Kolmogorov turbulence
+- Ornstein–Uhlenbeck process
+- 热气流滑翔
+- 自主滑翔机
+- 流动导航
+- 风险敏感控制
+- 分层强化学习
 
 ## 外部概念与补充材料来源
 

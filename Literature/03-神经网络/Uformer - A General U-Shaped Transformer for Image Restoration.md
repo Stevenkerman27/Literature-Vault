@@ -10,13 +10,14 @@ authors:
 year: 2022
 venue: "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
 doi: "10.1109/CVPR52688.2022.01716"
-source: "/mnt/data/Uformer.pdf"
+source: "未提供本地 PDF；原文 https://doi.org/10.1109/CVPR52688.2022.01716"
 tags:
   - transformer
   - image-restoration
   - u-net
   - window-attention
   - encoder-decoder
+status: read
 ---
 
 > [!abstract] 摘要译文

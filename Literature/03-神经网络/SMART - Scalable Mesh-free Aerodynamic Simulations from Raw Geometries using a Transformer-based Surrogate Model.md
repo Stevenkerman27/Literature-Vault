@@ -6,7 +6,7 @@ authors:
 year: 2026
 venue: "Proceedings of the 43rd International Conference on Machine Learning (ICML 2026), PMLR 306"
 doi: "10.48550/arXiv.2601.18707"
-source: "/mnt/data/SMART.pdf"
+source: "未提供本地 PDF；原文 https://arxiv.org/abs/2601.18707v2"
 arxiv: "2601.18707v2"
 tags:
   - neural-surrogate
@@ -16,10 +16,15 @@ tags:
   - neural-operator
   - point-cloud
   - PDE
+status: read
 ---
 
 > [!abstract] 原文摘要翻译
 > 基于机器学习（Machine Learning, ML）的代理模型已成为复杂几何体物理仿真的高效替代方案。许多现有方法把仿真网格作为额外输入，从而降低预测误差；但为新几何体生成仿真网格本身代价很高。相反，不依赖仿真网格的无网格方法通常误差更大。为解决这一矛盾，本文提出 SMART：一种只使用几何体点云、无需访问仿真网格，就能在任意查询位置预测物理量的神经代理模型。模型把几何信息和仿真参数编码到共享潜空间，使其同时表达结构特征和物理场的参数化特征；随后，物理解码器对编码器各层的中间潜表示进行交叉注意力（cross-attention），将空间查询映射为对应物理量。借助这种跨层交互，模型在网络深度方向上同时推进潜在几何表征和正在形成的物理场。大量实验表明，SMART 在不使用仿真网格的前提下，仍能达到或超过依赖仿真网格的方法，并可扩展到工业规模的空气动力学仿真。
+
+# 一句话定位
+
+**SMART 以真实粗几何点云初始化固定大小 latent geometry（$K$ 个 token）、逐层重采样原始几何做 Cross-Attention 与 FiLM 工况调制，并让空间查询点严格独立地跨层读取对应编码层潜几何（零 query–query self-attention），消除求解器网格偏置与推理显存瓶颈：在 ShapeNetCar/AhmedML/SHIFT-SUV/SHIFT-Wing（千万级点场）上全面领先或追平网格依赖基线（SHIFT-Wing 换用 CAD 网格/尾域偏移测试仍保持稳健，5M 查询仅 17.11 s、53M 全场仅 ~7 GB 显存；消融证实去粗几何初始化误差暴增 +148%–181%、去跨层耦合暴增 +140%–145%）。** **适用边界：训练监督标签仍依赖 CFD 仿真采样点（仅推理与结构输入免网格），且针对的是时间平均稳态外流场而非瞬态非定常演化。**
 
 # 一句话结论
 
@@ -982,7 +987,7 @@ SMART 可以看成给 latent bottleneck 加了三种空气动力学特化：
 2. encoder 逐层再次读取几何；
 3. decoder 逐层读取 encoder 的 intermediate latent geometries。
 
-## [[DiT]]
+## [[Scalable Diffusion Models with Transformers|DiT]]
 
 二者都体现了“条件参数不只拼接，而是调制中间计算”的思想：
 

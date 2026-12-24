@@ -3,3 +3,4 @@ forcepush.ps1
 __pycache__/
 *.pyc
 journal-downloader/downloads/*.pdf
+.lit.local.json

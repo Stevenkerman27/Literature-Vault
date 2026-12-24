@@ -14,6 +14,10 @@ source: "D:\\3D\\Projects\\Papers\\storage\\RKEW6LQJ\\Xiong 等 - 2025 - DR-RAG 
 > [!abstract] 摘要直译
 > 在快速演进的航空制造领域，飞行器设计日益复杂，对知识整合与推理工具提出了更高要求。本文提出 DR-RAG（基于领域规则的检索增强生成），一种将领域知识图谱、基于规则的推理和数字孪生技术协同起来、用于应对设计挑战的新框架。DR-RAG 通过混合式 R2D-LLM 方法从多源数据中抽取实体，构建动态知识图谱；再借助规则融合挖掘算法创建规则库。这些规则被整合进检索增强生成流程：二分类器引导规则选择，提示模板增强大语言模型的推理。数字孪生模型可视化设计结果，并将仿真反馈写回知识图谱，形成持续改进的闭环系统。实验结果显示，在与飞行器设计相关的知识检索任务中，DR-RAG 优于其他方法，为该领域的知识处理提供了一种高效且可靠的方案。该研究既为航空制造设计提供了新的决策支持工具，也推进了大语言模型在复杂工程领域中的应用。
 
+# 一句话定位
+
+**本文面向航空制造与数字孪生建模中的异构知识问答与 XML 设计报告生成，以关系数据库日志、维护手册文本及自然语言问题为输入，通过 R2D-LLM 构建动态知识图谱并用 Apriori/序列挖掘抽取关联与顺序规则，再经逻辑回归分类引导 BFS 求和或 DFS 乘积规则检索、注入提示词生成报告并回写 3DEXPERIENCE 数字孪生反馈。** **在四种 LLM 与自建航空问答集上总体提高检索覆盖（关联 Recall@10 为 `75.04%`–`77.42%`，顺序为 `62.51%`–`65.63%`），XML 属性召回率/精确率达 `66%`/`68%`，但私有小规模题集限制复现、顺序问答中 GPT-4o-mini 的 Hits@1（`47.34%`）低于对照存在矛盾，且约三分之一 XML 属性仍可能幻觉、数字孪生闭环缺少定量实证。**
+
 ## 问题与动机
 
 航空设计知识分散于设计文档、制造手册、零部件数据库、维修记录和仿真结果中。普通的大语言模型虽然能生成流畅文本，却有三个直接风险：其参数知识不能自动反映新规范和新仿真结果；其答案可能产生看似合理但不可追溯的幻觉；它对“某两个因素是否相关”与“某工序应按何种顺序执行”这两类不同推理问题没有显式区分。
@@ -135,9 +139,9 @@ DR-RAG 在顺序问答的 Recall@10 同样最高：Llama-3 为 65.63%，GPT-4o-m
 
 ## 关联
 
-- 主题：[[Retrieval-augmented generation]]、[[Knowledge graph]]、[[Rule-based reasoning]]、[[Digital twin]]、[[Aviation digital model design]]、[[Engineering design automation]]
+- 主题：Retrieval-augmented generation、Knowledge graph、Rule-based reasoning、Digital twin、Aviation digital model design、Engineering design automation
 - 方法脉络：[[RuleRAG Rule-guided retrieval-augmented generation with language models for question answering]]、[[GNN-RAG Graph neural retrieval for large language model reasoning]]、[[Graph Retrieval-Augmented Generation]]
-- 可结合的工程问题：将 [[Digital twin]] 产生的仿真数据以版本化三元组写入 [[Knowledge graph]]，再以规则检索约束 [[Retrieval-augmented generation]] 的设计建议。
+- 可结合的工程问题：将 Digital twin 产生的仿真数据以版本化三元组写入 Knowledge graph，再以规则检索约束 Retrieval-augmented generation 的设计建议。
 
 ## 跨文献关联导航（2026-10-15 整理）
 

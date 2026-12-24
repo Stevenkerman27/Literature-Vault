@@ -5,6 +5,7 @@ status: abstract-reviewed
 created: 2026-11-11
 updated: 2026-11-11
 tags: [neural-operator, universal-approximation, function-spaces, discretization-invariance, PDE]
+source: "未提供本地 PDF"
 ---
 
 # Neural Operator: Learning Maps Between Function Spaces With Applications to PDEs
@@ -13,6 +14,10 @@ tags: [neural-operator, universal-approximation, function-spaces, discretization
 - **Venue:** JMLR 24(89), 2023
 - **Source:** https://jmlr.org/papers/v24/21-1524.html
 - **Evidence:** journal abstract checked; full 97-page paper is available but theorem details have not yet been independently audited.
+
+# 一句话定位
+
+**[摘要级核查] Neural Operator 将神经网络推广为函数空间间的算子映射 $\mathcal{G}:\mathcal{X}\to\mathcal{Y}$，通过组合线性积分算子（图、多极图、低秩或 Fourier 参数化）与非线性激活实现离散化不变的参数共享，并证明了连续非线性算子的通用逼近定理。** **边界前提：97 页全文定理假设与误差界细节尚未独立审计；连续算子通用逼近不等价于离散拓扑生成通用逼近、分布外几何泛化或有限样本真实 CFD 精度保证。**
 
 ## 中文摘要
 
