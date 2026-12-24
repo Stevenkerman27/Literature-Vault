@@ -1,2 +1,5 @@
 forcepull.ps1
 forcepush.ps1
+__pycache__/
+*.pyc
+journal-downloader/downloads/*.pdf
